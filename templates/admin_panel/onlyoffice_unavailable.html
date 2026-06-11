@@ -1,0 +1,18 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<section class="document-detail glass-card">
+  <div class="card-icon"><span class="material-symbols-outlined">edit_document</span></div>
+  <p class="eyebrow">Office Editor</p>
+  <h1>ONLYOFFICE is not configured</h1>
+  <p class="muted">Install a free self-hosted ONLYOFFICE Document Server to edit Word, Excel, and PowerPoint documents in the browser.</p>
+  <div class="setup-note">
+    <b>Required environment variable</b>
+    <code>ONLYOFFICE_DOCUMENT_SERVER_URL=http://127.0.0.1:8080</code>
+    <span>After setting it, restart Django and open this document again.</span>
+  </div>
+  <div class="document-actions">
+    <a class="primary-button" href="{% url 'documents:admin_secure_download' document.id %}"><span class="material-symbols-outlined">download</span>Download document</a>
+    <a class="ghost-button" href="{% url 'documents:admin_document_detail' document.id %}">Back</a>
+  </div>
+</section>
+{% endblock %}

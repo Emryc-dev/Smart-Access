@@ -1,0 +1,25 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title">
+  <div><p class="eyebrow">Audit Trail</p><h1>System access logs</h1><p class="muted">Trace facial login attempts, document access, denied events, and request actions.</p></div>
+</div>
+<form class="filters glass-card" method="get">
+  <div class="filter-field"><span class="material-symbols-outlined">search</span><input name="q" placeholder="Search employee, document, IP, device" value="{{ request.GET.q }}"></div>
+  <select name="result"><option value="">All results</option>{% for value,label in result_choices %}<option value="{{ value }}" {% if request.GET.result == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <div class="filter-field"><span class="material-symbols-outlined">manage_search</span><input name="action" placeholder="Action contains" value="{{ request.GET.action }}"></div>
+  <button class="ghost-button"><span class="material-symbols-outlined">tune</span>Filter</button>
+  <a class="ghost-button" href="{% url 'access_logs:list' %}"><span class="material-symbols-outlined">restart_alt</span>Reset</a>
+</form>
+<div class="glass-card panel table-wrap">
+  <table>
+    <thead><tr><th>Time</th><th>Employee</th><th>Action</th><th>Document</th><th>Result</th><th>IP</th></tr></thead>
+    <tbody>
+      {% for log in logs %}
+      <tr><td>{{ log.created_at|date:"M d, Y H:i" }}</td><td>{{ log.employee|default:"Unknown" }}</td><td>{{ log.action }}</td><td>{{ log.document|default:"-" }}</td><td><span class="badge {{ log.result }}">{{ log.get_result_display }}</span></td><td>{{ log.ip_address|default:"-" }}</td></tr>
+      {% empty %}
+      <tr><td colspan="6">No audit logs.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

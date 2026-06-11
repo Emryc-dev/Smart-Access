@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9) 0%, rgba(17, 34, 64, 0.6) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid #233554;
+        }
+        .scanning-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #38debb, transparent);
+            box-shadow: 0 0 15px #38debb;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 20;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#38debb",
+                        "tertiary-fixed-dim": "#b6c6ed",
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#001b3e",
+                        "surface-dim": "#00132f",
+                        "on-surface-variant": "#bacac3",
+                        "on-secondary-container": "#ebf0ff",
+                        "tertiary-container": "#d8e2ff",
+                        "on-surface": "#d7e3ff",
+                        "surface-container-highest": "#233554",
+                        "primary-fixed": "#5ffbd6",
+                        "on-primary-container": "#00725e",
+                        "outline-variant": "#3c4a45",
+                        "primary-container": "#5ffbd6",
+                        "secondary": "#a9c7ff",
+                        "on-secondary": "#003064",
+                        "secondary-fixed-dim": "#a9c7ff",
+                        "secondary-container": "#026bd2",
+                        "surface": "#00132f",
+                        "on-secondary-fixed-variant": "#00468c",
+                        "surface-container-low": "#061b39",
+                        "on-tertiary-fixed": "#091b39",
+                        "tertiary": "#ffffff",
+                        "primary": "#ffffff",
+                        "on-tertiary-container": "#556486",
+                        "on-primary-fixed-variant": "#005142",
+                        "inverse-primary": "#006b58",
+                        "on-primary": "#00382d",
+                        "surface-variant": "#233554",
+                        "background": "#00132f",
+                        "error-container": "#93000a",
+                        "surface-tint": "#38debb",
+                        "surface-container-lowest": "#000e26",
+                        "outline": "#85948e",
+                        "surface-container": "#0b1f3d",
+                        "surface-container-high": "#172a48",
+                        "inverse-on-surface": "#1e304f",
+                        "inverse-surface": "#d7e3ff",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-tertiary": "#20304f",
+                        "on-error": "#690005",
+                        "on-background": "#d7e3ff",
+                        "on-tertiary-fixed-variant": "#374767",
+                        "on-primary-fixed": "#002019",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#273958"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "margin": "32px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "lg": "40px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "code-data": ["Space Grotesk"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-main": ["Inter"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "code-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface-container-lowest font-body-main text-on-surface selection:bg-primary-fixed-dim/30">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-slate-800 bg-slate-900/90 backdrop-blur-2xl shadow-2xl shadow-black/40 flex flex-col h-full py-6 z-50">
+<div class="px-8 mb-10">
+<h1 class="text-lg font-black bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent font-inter">FaceAccess</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">Enterprise Security</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 py-3 px-6 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-inter text-sm font-medium">Employees</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-inter text-sm font-medium">Departments</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-inter text-sm font-medium">Documents</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300" href="#">
+<span class="material-symbols-outlined" data-icon="lock_open">lock_open</span>
+<span class="font-inter text-sm font-medium">Access Requests</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-inter text-sm font-medium">Access Logs</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6">
+<button class="text-slate-400 py-3 px-4 hover:bg-slate-800/30 flex items-center gap-3 w-full rounded-lg transition-all duration-300 hover:text-cyan-300">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-inter text-sm font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<div class="ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 h-16 border-b border-slate-800/50 bg-slate-950/80 backdrop-blur-xl shadow-xl shadow-slate-950/50 flex justify-between items-center w-full px-8">
+<div class="flex items-center gap-4">
+<h2 class="text-cyan-400 font-inter tracking-wide text-sm font-bold">Add New Employee</h2>
+<span class="text-slate-600">/</span>
+<span class="text-slate-400 text-sm">Personnel Directory</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-cyan-300 transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-cyan-400 rounded-full border-2 border-slate-950"></span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-800">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-slate-500 uppercase">System Admin</p>
+</div>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-cyan-400/50 object-cover" data-alt="A professional headshot of a corporate system administrator with short hair and glasses, wearing a sharp suit. The lighting is crisp and cool-toned, reflecting a high-tech security environment. The image uses a clean, deep navy and cyan color scheme consistent with a modern enterprise security platform dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA-pVJCMHQiICheNEt-6xrmshnnkZpu2eTOAjouaDArE_Pfoif77AdMKgd_ZrJODMjb6Y7XwGrT9We1r9vW5_QzufJyuXL_I9eHQPdg7tzet1FAdFn9aPMB4Ido7Wyo9mf3VDy7O_AcwW3OfOZKYVb9OD7itj0qh4ze0VF6SNFfV874vpGJa_5NUHGpbwmpj_e6aSz8-oNr4RXipWhfzHOtN8USBcFnjE535UZx1kx4HqKTqd2mjRBa0B00R57eks0uTu2PEaBbN6u"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-margin space-y-gutter overflow-y-auto">
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: General Info Form -->
+<div class="col-span-12 lg:col-span-7 space-y-gutter">
+<section class="glass-panel p-md rounded-xl">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-cyan-400" data-icon="badge">badge</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">General Information</h3>
+</div>
+<form class="grid grid-cols-2 gap-md">
+<div class="space-y-base">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase">First Name</label>
+<input class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg px-4 py-3 text-body-main font-body-main focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 outline-none transition-all placeholder:text-slate-600" placeholder="e.g. Alexander" type="text"/>
+</div>
+<div class="space-y-base">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase">Last Name</label>
+<input class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg px-4 py-3 text-body-main font-body-main focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 outline-none transition-all placeholder:text-slate-600" placeholder="e.g. Sterling" type="text"/>
+</div>
+<div class="space-y-base col-span-2">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase">Email Address</label>
+<input class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg px-4 py-3 text-body-main font-body-main focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 outline-none transition-all placeholder:text-slate-600" placeholder="a.sterling@enterprise.com" type="email"/>
+</div>
+<div class="space-y-base">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase">Phone Number</label>
+<input class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg px-4 py-3 text-body-main font-body-main focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 outline-none transition-all placeholder:text-slate-600" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div class="space-y-base">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase">Matricule ID</label>
+<input class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg px-4 py-3 text-body-main font-body-main focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 outline-none transition-all placeholder:text-slate-600" placeholder="EMP-2024-001" type="text"/>
+</div>
+<div class="space-y-base">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase">Position</label>
+<input class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg px-4 py-3 text-body-main font-body-main focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 outline-none transition-all placeholder:text-slate-600" placeholder="Senior Security Engineer" type="text"/>
+</div>
+<div class="space-y-base">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase">Department</label>
+<select class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg px-4 py-3 text-body-main font-body-main focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 outline-none transition-all appearance-none">
+<option>Select Department</option>
+<option>Cybersecurity</option>
+<option>Infrastructure</option>
+<option>Operations</option>
+<option>Research &amp; Development</option>
+</select>
+</div>
+<div class="space-y-base col-span-2">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase">Status selection</label>
+<div class="flex gap-4">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="hidden peer" name="status" type="radio"/>
+<div class="p-3 border border-surface-container-highest rounded-lg flex items-center justify-center gap-2 peer-checked:border-cyan-400 peer-checked:bg-cyan-400/10 transition-all text-on-surface-variant peer-checked:text-cyan-400">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="text-sm font-medium">Authorized</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="status" type="radio"/>
+<div class="p-3 border border-surface-container-highest rounded-lg flex items-center justify-center gap-2 peer-checked:border-error peer-checked:bg-error/10 transition-all text-on-surface-variant peer-checked:text-error">
+<span class="material-symbols-outlined text-sm" data-icon="block">block</span>
+<span class="text-sm font-medium">Restricted</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="status" type="radio"/>
+<div class="p-3 border border-surface-container-highest rounded-lg flex items-center justify-center gap-2 peer-checked:border-amber-400 peer-checked:bg-amber-400/10 transition-all text-on-surface-variant peer-checked:text-amber-400">
+<span class="material-symbols-outlined text-sm" data-icon="pending">pending</span>
+<span class="text-sm font-medium">Pending Verification</span>
+</div>
+</label>
+</div>
+</div>
+</form>
+</section>
+</div>
+<!-- Right Column: Facial Registration -->
+<div class="col-span-12 lg:col-span-5 space-y-gutter">
+<section class="glass-panel p-md rounded-xl h-full flex flex-col">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-cyan-400" data-icon="face">face</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Facial Registration</h3>
+</div>
+<div class="grid grid-cols-2 gap-sm mb-gutter">
+<button class="flex flex-col items-center justify-center gap-3 p-4 border border-surface-container-highest rounded-xl hover:bg-slate-800/30 hover:border-cyan-400/50 transition-all group">
+<span class="material-symbols-outlined text-cyan-400 text-3xl" data-icon="cloud_upload">cloud_upload</span>
+<span class="text-sm font-medium text-slate-400 group-hover:text-cyan-300">Upload photo</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-3 p-4 border border-cyan-400 bg-cyan-400/5 rounded-xl hover:bg-cyan-400/10 transition-all group">
+<span class="material-symbols-outlined text-cyan-400 text-3xl" data-icon="photo_camera">photo_camera</span>
+<span class="text-sm font-medium text-cyan-400">Capture face</span>
+</button>
+</div>
+<div class="flex-1 relative rounded-2xl overflow-hidden bg-slate-950 border border-surface-container-highest aspect-square lg:aspect-auto">
+<!-- Scanning Interface Placeholder -->
+<div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+<div class="w-64 h-64 border-2 border-dashed border-cyan-400/30 rounded-full flex items-center justify-center relative">
+<div class="w-56 h-56 border-2 border-cyan-400 rounded-full flex items-center justify-center overflow-hidden">
+<img alt="Face preview placeholder" class="w-full h-full object-cover opacity-40 grayscale" data-alt="A futuristic biometric scanning interface showing a digital wireframe of a male human head. The image is rendered in deep blues and neon cyans with glowing data points across the face. A horizontal scanning line glows brightly as it passes across the features. The background is a dark, technical void that feels secure and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPZRB0CsA76_bK-Jmkqxmz5O33o064kMf5_EMfyjf7pjiaQZb8IEeaD9chG29OUtuwTboJ_GLy6DiEhcpZqzOf6ve-bW5dKo9V15hzXzTZV2y_mOKg4ScbOCPOiF8lTHhlpmIkIyH04l-2G96WInTcybGPm6a11oWQyCeJvQoSRr3s5L1rANY5aipEHlEywQaT1BoLCZgrm0zoiVexx49mQ1jGLcGx4IIP4oQ1AJRrs-CUEWbCe__OxApreT9GSdIrZSKK0rWh_RAh"/>
+</div>
+<!-- Scan Line Animation Placeholder (Static) -->
+<div class="scanning-line" style="top: 30%"></div>
+<!-- Corner accents -->
+<div class="absolute -top-1 -left-1 w-6 h-6 border-t-2 border-l-2 border-cyan-400"></div>
+<div class="absolute -top-1 -right-1 w-6 h-6 border-t-2 border-r-2 border-cyan-400"></div>
+<div class="absolute -bottom-1 -left-1 w-6 h-6 border-b-2 border-l-2 border-cyan-400"></div>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 border-b-2 border-r-2 border-cyan-400"></div>
+</div>
+<p class="mt-8 text-label-caps font-label-caps text-cyan-400 animate-pulse">ALIGNED - READY TO CAPTURE</p>
+</div>
+<!-- Technical Backdrop -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute inset-0 bg-[radial-gradient(#4D96FF_1px,transparent_1px)] [background-size:20px_20px]"></div>
+</div>
+</div>
+<div class="mt-md p-4 bg-surface-container-low rounded-lg border border-surface-container-highest">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-cyan-400 text-sm" data-icon="info" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="text-xs font-bold text-on-surface uppercase tracking-wider">Capture Guidelines</span>
+</div>
+<ul class="text-[11px] text-slate-500 space-y-1">
+<li>• Ensure subject is looking directly at the camera</li>
+<li>• Maintain neutral expression and adequate lighting</li>
+<li>• Avoid hats, masks, or reflective eyewear</li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="flex items-center justify-end gap-sm py-8 mt-4 border-t border-slate-800">
+<button class="px-8 py-3 rounded-lg border border-cyan-400 text-cyan-400 font-medium hover:bg-cyan-400/5 transition-all text-sm">
+                    Cancel
+                </button>
+<button class="px-10 py-3 rounded-lg bg-cyan-500 text-slate-950 font-bold hover:bg-cyan-400 transition-all text-sm shadow-lg shadow-cyan-500/20 active:scale-95">
+                    Save employee
+                </button>
+</div>
+</main>
+</div>
+</body></html>

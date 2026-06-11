@@ -1,0 +1,24 @@
+{% extends "employee/base_employee.html" %}
+{% block content %}
+<section class="document-detail glass-card">
+  <p class="eyebrow">Text Editor</p>
+  <h1>{{ document.title }}</h1>
+  <p class="muted">Editing as UTF-8. Every save creates a version entry before replacing the active file.</p>
+</section>
+
+<form method="post" class="glass-card text-editor-panel">
+  {% csrf_token %}
+  <div class="viewer-heading">
+    <div>
+      <p class="eyebrow">Editable Content</p>
+      <h2>{{ document.file.name }}</h2>
+    </div>
+    <span class="badge info">{{ encoding }}</span>
+  </div>
+  <textarea name="content" class="document-textarea" spellcheck="false">{{ content }}</textarea>
+  <div class="form-actions">
+    <button class="primary-button"><span class="material-symbols-outlined">save</span>Save changes</button>
+    <a class="ghost-button" href="{% url 'documents:employee_document_detail' document.id %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

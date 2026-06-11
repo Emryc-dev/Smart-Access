@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block body %}
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark"><span class="material-symbols-outlined">verified_user</span></div>
+    <strong>Smart Access</strong>
+    <span>Enterprise Security</span>
+  </div>
+  <nav>
+    <a href="{% url 'accounts:admin_dashboard' %}"
+      class="{% if request.resolver_match.app_name == 'accounts' %}active{% endif %}"><span
+        class="material-symbols-outlined">dashboard</span>Dashboard</a>
+    <a href="{% url 'employees:list' %}"
+      class="{% if request.resolver_match.app_name == 'employees' %}active{% endif %}"><span
+        class="material-symbols-outlined">group</span>Employees</a>
+    <a href="{% url 'departments:list' %}"
+      class="{% if request.resolver_match.app_name == 'departments' %}active{% endif %}"><span
+        class="material-symbols-outlined">domain</span>Departments</a>
+    <a href="{% url 'documents:list' %}"
+      class="{% if request.resolver_match.app_name == 'documents' %}active{% endif %}"><span
+        class="material-symbols-outlined">folder_managed</span>Documents</a>
+    <a href="{% url 'access_requests:list' %}"
+      class="{% if request.resolver_match.app_name == 'access_requests' %}active{% endif %}"><span
+        class="material-symbols-outlined">lock_open</span>Access Requests</a>
+    <a href="{% url 'access_logs:list' %}"
+      class="{% if request.resolver_match.app_name == 'access_logs' %}active{% endif %}"><span
+        class="material-symbols-outlined">fact_check</span>Access Logs</a>
+  </nav>
+  <div class="sidebar-card">
+    <span class="material-symbols-outlined">admin_panel_settings</span>
+    <b>Security node active</b>
+    <small>Admin clearance verified</small>
+  </div>
+  <form method="post" action="{% url 'accounts:logout' %}" class="sidebar-footer">
+    {% csrf_token %}
+    <button class="ghost-button full"><span class="material-symbols-outlined">logout</span>Logout</button>
+  </form>
+</aside>
+<div class="admin-shell">
+  <header class="topbar">
+    <div class="search-box"><span class="material-symbols-outlined">search</span><input placeholder="Global search">
+    </div>
+    <button class="icon-button" title="Notifications"><span
+        class="material-symbols-outlined">notifications</span><i></i></button>
+    <div class="operator">
+      <div><b>{{ request.user.get_username }}</b><small>Administrator clearance</small></div>
+      <span class="avatar-initial">{{ request.user.username|first|upper }}</span>
+    </div>
+  </header>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

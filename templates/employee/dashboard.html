@@ -1,0 +1,94 @@
+{% extends "employee/base_employee.html" %}
+{% block content %}
+<section class="portal-hero-grid">
+  <div class="portal-welcome glass-card">
+    <p class="eyebrow">Security clearance granted</p>
+    <h1>Welcome back, {{ employee.first_name }}.</h1>
+    <p class="muted">Your biometric identity has been verified. You have active access to the {{ employee.department }} infrastructure and authorized internal documents.</p>
+    <div class="employee-quick-actions">
+      <a class="primary-button" href="#available-documents"><span class="material-symbols-outlined">shield</span>Security Check-in</a>
+    </div>
+  </div>
+
+  <aside class="portal-profile glass-card">
+    <div class="portal-profile-photo-wrap">
+      {% if employee.photo %}
+        <img class="portal-profile-photo" src="{{ employee.photo.url }}" alt="{{ employee.full_name }}">
+      {% else %}
+        <span class="portal-profile-photo avatar-initial">{{ employee.first_name|first|upper }}</span>
+      {% endif %}
+      <span class="verified-dot material-symbols-outlined">verified</span>
+    </div>
+    <h2>{{ employee.full_name }}</h2>
+    <p>{{ employee.position }}</p>
+    <div class="portal-profile-row"><span>Department</span><b>{{ employee.department }}</b></div>
+    <div class="portal-profile-row"><span>Security Score</span><b class="status-ok">98/100</b></div>
+  </aside>
+</section>
+
+<section class="portal-section" id="available-documents">
+  <div class="portal-section-heading">
+    <h2><span class="material-symbols-outlined">folder_open</span>Available Documents</h2>
+    <a href="{% url 'documents:employee_documents' %}">View All</a>
+  </div>
+  <div class="portal-doc-grid">
+    {% for doc in available_documents %}
+      {% include "partials/document_card.html" with doc=doc locked=False %}
+    {% empty %}
+      <div class="empty-state compact glass-card"><span class="material-symbols-outlined">folder_off</span><p>No available documents yet.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="portal-lower-grid">
+  <section>
+    <div class="portal-section-heading">
+      <h2><span class="material-symbols-outlined danger-icon">lock</span>Locked Documents</h2>
+    </div>
+    <div class="locked-document-list">
+      {% for doc in locked_documents|slice:":3" %}
+        <article class="locked-document-row glass-card">
+          <div class="locked-doc-main">
+            <div class="locked-doc-icon"><span class="material-symbols-outlined">{% if doc.confidentiality_level == "highly_confidential" %}vpn_key{% else %}description{% endif %}</span></div>
+            <div>
+              <h3>{{ doc.title }}</h3>
+              <p>{{ doc.department }} Department</p>
+            </div>
+          </div>
+          <a class="ghost-button" href="{% url 'access_requests:employee_request' doc.id %}">Request Access</a>
+        </article>
+      {% empty %}
+        <div class="empty-state compact glass-card"><span class="material-symbols-outlined">verified_user</span><p>No locked documents visible.</p></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div class="portal-section-heading">
+      <h2><span class="material-symbols-outlined history-icon">history</span>Access History</h2>
+    </div>
+    <div class="glass-card portal-history-card">
+      <table>
+        <thead>
+          <tr><th>Event</th><th>Time</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for log in recent_access_logs %}
+            <tr>
+              <td>
+                <span class="material-symbols-outlined">fact_check</span>
+                {{ log.action }}{% if log.document %}: {{ log.document.title }}{% endif %}
+              </td>
+              <td>{{ log.created_at|date:"M d H:i" }}</td>
+              <td><span class="badge {{ log.result }}">{{ log.get_result_display }}</span></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3">No access history yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+{% endblock %}

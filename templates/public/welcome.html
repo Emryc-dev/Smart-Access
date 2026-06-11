@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Smart Access{% endblock %}
+{% block body %}
+<main class="welcome-screen mesh-bg">
+  <header class="scan-header">
+    <strong><span class="material-symbols-outlined">verified_user</span>Smart Access</strong>
+    <a href="{% url 'face_auth:login' %}">Employee Scan</a>
+  </header>
+  <section class="welcome-hero">
+    <div class="welcome-copy">
+      <p class="eyebrow">Enterprise biometric security</p>
+      <h1>Secure document access powered by facial authentication.</h1>
+      <p class="muted">Smart Access protects internal documents by department, exceptional approvals, and complete audit logging.</p>
+      <div class="welcome-actions">
+        <a class="primary-button" href="{% url 'face_auth:login' %}"><span class="material-symbols-outlined">face</span>Employee Face Login</a>
+        <a class="ghost-button" href="{% url 'accounts:login' %}"><span class="material-symbols-outlined">admin_panel_settings</span>Admin Login</a>
+      </div>
+    </div>
+    <div class="welcome-panel glass-card">
+      <span class="material-symbols-outlined hero-icon">shield_lock</span>
+      <div class="scan-line"></div>
+      <h2>Security Operations</h2>
+      <p>Departments, documents, access requests, and logs in one monitored command center.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

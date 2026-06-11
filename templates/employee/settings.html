@@ -1,0 +1,86 @@
+{% extends "employee/base_employee.html" %}
+{% block title %}Portal Settings - Smart Access{% endblock %}
+{% block content %}
+<header class="employee-page-header">
+  <div>
+    <h1 data-i18n="settings.title">Portal Settings</h1>
+    <p class="muted" data-i18n="settings.subtitle">Manage your enterprise identity, biometric security, and interface preferences.</p>
+  </div>
+</header>
+
+<section class="settings-grid">
+  <div class="glass-card settings-profile-card">
+    <div class="settings-card-heading">
+      <div>
+        <h2 data-i18n="settings.profile">Profile Information</h2>
+        <p data-i18n="settings.identity">General Identity Data</p>
+      </div>
+      <button class="ghost-button"><span class="material-symbols-outlined">edit</span>Edit Profile</button>
+    </div>
+    <div class="settings-profile-body">
+      <div class="settings-photo-wrap">
+        {% if employee.photo %}
+          <img src="{{ employee.photo.url }}" alt="{{ employee.full_name }}">
+        {% else %}
+          <span class="avatar-initial">{{ employee.first_name|first|upper }}</span>
+        {% endif %}
+        <span class="material-symbols-outlined">photo_camera</span>
+      </div>
+      <div class="settings-fields">
+        <div><span>Full Name</span><b>{{ employee.full_name }}</b></div>
+        <div><span>Employee ID</span><b>{{ employee.matricule }}</b></div>
+        <div><span>Email Address</span><b>{{ employee.email }}</b></div>
+        <div><span>Department</span><b>{{ employee.department }}</b></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="glass-card settings-security-card">
+    <div class="settings-card-heading compact">
+      <div>
+        <h2 data-i18n="settings.security">Security</h2>
+        <p data-i18n="settings.biometric">Biometric Verification</p>
+      </div>
+    </div>
+    <div class="biometric-panel">
+      <i></i>
+      <span class="material-symbols-outlined">face</span>
+      <p>Last Facial Scan</p>
+      <b>{% if recent_login %}{{ recent_login.created_at|date:"M d, Y - H:i" }}{% else %}No recent scan{% endif %}</b>
+    </div>
+    <button class="primary-button full"><span class="material-symbols-outlined">refresh</span>Re-calibrate Face Scan</button>
+    <button class="ghost-button full"><span class="material-symbols-outlined">lock_reset</span>Change Password</button>
+  </aside>
+</section>
+
+<section class="glass-card preferences-card">
+  <h2 data-i18n="settings.preferences">User Preferences</h2>
+  <div class="preferences-grid">
+    <div class="preference-control">
+      <span class="material-symbols-outlined">language</span>
+      <h3 data-i18n="settings.language">System Language</h3>
+      <p data-i18n="settings.languageHelp">Preferred localization for the employee portal.</p>
+      <select id="language-selector" aria-label="System language">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+    <div>
+      <span class="material-symbols-outlined">notifications</span>
+      <h3 data-i18n="settings.notifications">Notifications</h3>
+      <p data-i18n="settings.notificationsHelp">Receive access approval and security status updates.</p>
+      <b data-i18n="settings.enabled">Enabled</b>
+    </div>
+    <div class="preference-control">
+      <span class="material-symbols-outlined">contrast</span>
+      <h3 data-i18n="settings.theme">Interface Theme</h3>
+      <p data-i18n="settings.themeHelp">Enterprise dark mode optimized for secure environments.</p>
+      <label class="switch-row">
+        <input id="theme-toggle" type="checkbox">
+        <span></span>
+        <b id="theme-label">Dark</b>
+      </label>
+    </div>
+  </div>
+</section>
+{% endblock %}

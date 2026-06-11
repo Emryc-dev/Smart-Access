@@ -1,0 +1,138 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-title">
+  <div>
+    <p class="eyebrow">System Overview</p>
+    <h1>Biometric access command center</h1>
+    <p class="muted">Real-time monitoring of identities, departments, documents, requests, and audit activity.</p>
+  </div>
+  <div class="dashboard-actions">
+    <a class="ghost-button" href="{% url 'access_logs:list' %}"><span class="material-symbols-outlined">download</span>Export Audit</a>
+    <a class="primary-button" href="{% url 'employees:add' %}"><span class="material-symbols-outlined">person_add</span>New Registration</a>
+  </div>
+</div>
+
+<section class="stats-grid">
+  <div class="stat-card"><div class="stat-icon cyan"><span class="material-symbols-outlined">group</span></div><span>Total employees</span><b>{{ total_employees }}</b></div>
+  <div class="stat-card"><div class="stat-icon green"><span class="material-symbols-outlined">verified_user</span></div><span>Active units</span><b>{{ active_employees }}</b></div>
+  <div class="stat-card"><div class="stat-icon blue"><span class="material-symbols-outlined">domain</span></div><span>Departments</span><b>{{ departments }}</b></div>
+  <div class="stat-card"><div class="stat-icon indigo"><span class="material-symbols-outlined">folder_managed</span></div><span>Secure documents</span><b>{{ documents }}</b></div>
+  <div class="stat-card"><div class="stat-icon amber"><span class="material-symbols-outlined">pending_actions</span></div><span>Pending requests</span><b>{{ pending_requests }}</b></div>
+  <div class="stat-card danger"><div class="stat-icon red"><span class="material-symbols-outlined">gpp_maybe</span></div><span>Failed logins</span><b>{{ failed_logins }}</b></div>
+</section>
+
+<section class="dashboard-main-grid">
+  <div class="glass-card panel access-activity-card">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">Access Activity</p>
+        <h2><span class="material-symbols-outlined">monitoring</span>Authorization flow</h2>
+      </div>
+      <span class="system-chip">Last audit window</span>
+    </div>
+    <div class="activity-kpis">
+      <div class="kpi-pill"><span>Successful events</span><b>{{ success_logs }}</b></div>
+      <div class="kpi-pill"><span>Denied events</span><b>{{ denied_logs }}</b></div>
+      <div class="kpi-pill"><span>Total audit lines</span><b>{{ total_logs }}</b></div>
+    </div>
+    <div class="chart-frame">
+      <div class="chart-grid"></div>
+      <div class="chart-bars">
+        {% for metric in activity_metrics %}
+          <div class="chart-bar-group">
+            <div class="chart-value">{{ metric.value }}</div>
+            <div class="bar {{ metric.tone }}" style="height: {{ metric.height }}%;"></div>
+            <span>{{ metric.label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="muted chart-caption">Scanning volume and authorization outcomes generated from Smart Access logs.</p>
+  </div>
+
+  <div class="glass-card panel live-auth-card">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">Live Authentication</p>
+        <h2><span class="material-symbols-outlined">face</span>Verification feed</h2>
+      </div>
+      <span class="pulse-dot"></span>
+    </div>
+    <div class="live-feed">
+      {% for log in live_auth_logs %}
+        <div class="live-auth-item">
+          <div class="scan-avatar">
+            <span>{{ log.employee.first_name|default:"U"|first|upper }}</span>
+            <i></i>
+          </div>
+          <div>
+            <b>{{ log.employee|default:"Unknown identity" }}</b>
+            <small>{{ log.created_at|date:"M d, H:i" }} · {{ log.ip_address|default:"local node" }}</small>
+          </div>
+          <span class="badge {{ log.result }}">{{ log.get_result_display }}</span>
+        </div>
+      {% empty %}
+        <div class="empty-state compact">
+          <span class="material-symbols-outlined">face_retouching_natural</span>
+          <p>No facial authentication yet.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="dashboard-secondary-grid">
+  <div class="glass-card panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">Organization Load</p>
+        <h2><span class="material-symbols-outlined">account_tree</span>Department distribution</h2>
+      </div>
+    </div>
+    {% for department in department_breakdown %}
+      <div class="meter-row enhanced">
+        <span>{{ department.name }}</span>
+        <b>{{ department.employee_count }}</b>
+      </div>
+    {% empty %}
+      <p class="muted">Create departments to start organizing access.</p>
+    {% endfor %}
+  </div>
+
+  <div class="glass-card panel recent-activity-card">
+    <div class="log-card-header">
+      <div>
+        <p class="eyebrow">Recent Activity Log</p>
+        <h2><span class="material-symbols-outlined">fact_check</span>System audit trail</h2>
+      </div>
+      <div class="log-toolbar">
+        <select class="system-select" aria-label="Filter audit source">
+          <option>All Systems</option>
+          <option>Biometric Scanners</option>
+          <option>Database Operations</option>
+        </select>
+        <a href="{% url 'access_logs:list' %}">View all</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Employee</th><th>Action</th><th>Document</th><th>Result</th></tr></thead>
+        <tbody>
+        {% for log in recent_logs %}
+          <tr>
+            <td>{{ log.created_at|date:"M d H:i" }}</td>
+            <td>{{ log.employee|default:"Unknown" }}</td>
+            <td>{{ log.action }}</td>
+            <td>{{ log.document|default:"-" }}</td>
+            <td><span class="badge {{ log.result }}">{{ log.get_result_display }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5">No logs yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

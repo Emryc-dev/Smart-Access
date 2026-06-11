@@ -1,0 +1,15 @@
+<article class="glass-card document-card {% if locked %}locked{% endif %}">
+  <div class="document-card-top">
+    <div class="card-icon"><span class="material-symbols-outlined">{% if locked %}lock{% else %}description{% endif %}</span></div>
+    <span class="badge {% if locked %}denied{% else %}success{% endif %}">{% if locked %}Restricted{% else %}Authorized{% endif %}</span>
+  </div>
+  <h3>{{ doc.title }}</h3>
+  <p>{{ doc.description|truncatechars:110 }}</p>
+  <div class="meta-row"><span>{{ doc.department }}</span><b>{{ doc.get_confidentiality_level_display }}</b></div>
+  <div class="doc-date"><span class="material-symbols-outlined">calendar_today</span>{{ doc.created_at|date:"M d, Y" }}</div>
+  {% if locked %}
+    <a class="ghost-button full" href="{% url 'access_requests:employee_request' doc.id %}"><span class="material-symbols-outlined">lock_open</span>Request Access</a>
+  {% else %}
+    <a class="primary-button full" href="{% url 'documents:employee_document_detail' doc.id %}"><span class="material-symbols-outlined">visibility</span>Open Document</a>
+  {% endif %}
+</article>

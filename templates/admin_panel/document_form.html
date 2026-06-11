@@ -1,0 +1,11 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title">
+  <div><p class="eyebrow">Secure Upload</p><h1>{% if document %}Edit document{% else %}Upload new document{% endif %}</h1><p class="muted">All downloads stay protected by backend access checks.</p></div>
+</div>
+<form method="post" enctype="multipart/form-data" class="form-panel glass-card">
+  {% csrf_token %}
+  <div class="form-grid">{% for field in form %}<label>{{ field.label }} {{ field }} {{ field.errors }}</label>{% endfor %}</div>
+  <div class="form-actions"><button class="primary-button"><span class="material-symbols-outlined">cloud_upload</span>Save document</button><a class="ghost-button" href="{% url 'documents:list' %}">Cancel</a></div>
+</form>
+{% endblock %}

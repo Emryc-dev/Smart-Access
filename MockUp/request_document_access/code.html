@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Access Request | FaceAccess Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#38debb",
+                        "tertiary-fixed-dim": "#b6c6ed",
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#001b3e",
+                        "surface-dim": "#00132f",
+                        "on-surface-variant": "#bacac3",
+                        "on-secondary-container": "#ebf0ff",
+                        "tertiary-container": "#d8e2ff",
+                        "on-surface": "#d7e3ff",
+                        "surface-container-highest": "#233554",
+                        "primary-fixed": "#5ffbd6",
+                        "on-primary-container": "#00725e",
+                        "outline-variant": "#3c4a45",
+                        "primary-container": "#5ffbd6",
+                        "secondary": "#a9c7ff",
+                        "on-secondary": "#003064",
+                        "secondary-fixed-dim": "#a9c7ff",
+                        "secondary-container": "#026bd2",
+                        "surface": "#00132f",
+                        "on-secondary-fixed-variant": "#00468c",
+                        "surface-container-low": "#061b39",
+                        "on-tertiary-fixed": "#091b39",
+                        "tertiary": "#ffffff",
+                        "primary": "#ffffff",
+                        "on-tertiary-container": "#556486",
+                        "on-primary-fixed-variant": "#005142",
+                        "inverse-primary": "#006b58",
+                        "on-primary": "#00382d",
+                        "surface-variant": "#233554",
+                        "background": "#00132f",
+                        "error-container": "#93000a",
+                        "surface-tint": "#38debb",
+                        "surface-container-lowest": "#000e26",
+                        "outline": "#85948e",
+                        "surface-container": "#0b1f3d",
+                        "surface-container-high": "#172a48",
+                        "inverse-on-surface": "#1e304f",
+                        "inverse-surface": "#d7e3ff",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-tertiary": "#20304f",
+                        "on-error": "#690005",
+                        "on-background": "#d7e3ff",
+                        "on-tertiary-fixed-variant": "#374767",
+                        "on-primary-fixed": "#002019",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#273958"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "margin": "32px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "lg": "40px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "code-data": ["Space Grotesk"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-main": ["Inter"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "code-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9) 0%, rgba(17, 34, 64, 0.6) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid #233554;
+        }
+        .scanning-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #38debb, transparent);
+            width: 100%;
+            position: absolute;
+            animation: scan 3s infinite linear;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-main text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-slate-950/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50 dark:border-slate-800/50 shadow-xl shadow-slate-950/50 docked full-width top-0 z-50 flex justify-between items-center w-full px-8 h-16 fixed">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-cyan-400 dark:text-cyan-400">FaceAccess Enterprise</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary-fixed-dim rounded-full"></span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-800">
+<div class="text-right hidden md:block">
+<p class="font-inter tracking-wide text-sm font-bold text-cyan-400">Marcus Thorne</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Level 4 Clearance</p>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border border-cyan-400/30 object-cover" data-alt="A professional headshot of a middle-aged male security administrator with a sharp gaze, wearing a dark navy corporate suit. The lighting is dramatic and cinematic, with cool blue rim lighting that fits a high-tech enterprise security environment. The background is a soft-focus dark office with subtle glowing server lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfQL5lUgbH2IevDh8HUq-ES85KxVDLr916xp6mgX8OfEhLQ3g0df04sNVhfl5wgBkTqKjq0V-2PGrww8R7BNBhy0yUAkXzkoA4slrqb1ihlpfvRf3sp41ne6wG2mO11o8SZRfytVETXZUFRV77nmKX-CdJ-tPJ0cMPSXb_INQqjljxxG79B9BMt1d8q2n-BGJl10P7rvZrqe6ypovrPMyn5kl10OFPSgCuI3mJP4OwlKjTmlq0aqrEd3PiTUop2luBRAsF-sQYnexT"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="bg-slate-900/90 dark:bg-slate-900/90 backdrop-blur-2xl border-r border-slate-800 dark:border-slate-800 shadow-2xl shadow-black/40 fixed left-0 top-0 h-screen w-64 flex flex-col h-full py-6 z-40">
+<div class="px-6 mb-10 mt-16">
+<div class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent text-lg font-black">FaceAccess</div>
+<div class="text-slate-500 text-[10px] uppercase tracking-[0.2em] font-bold">Enterprise Security</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200" data-icon="group">group</span>
+<span class="font-inter text-sm font-medium">Employees</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200" data-icon="domain">domain</span>
+<span class="font-inter text-sm font-medium">Departments</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200" data-icon="description">description</span>
+<span class="font-inter text-sm font-medium">Documents</span>
+</a>
+<a class="bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 py-3 px-6 flex items-center gap-3 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200" data-icon="lock_open">lock_open</span>
+<span class="font-inter text-sm font-medium">Access Requests</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200" data-icon="assignment">assignment</span>
+<span class="font-inter text-sm font-medium">Access Logs</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200" data-icon="settings">settings</span>
+<span class="font-inter text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="px-6 pt-6 border-t border-slate-800">
+<a class="text-slate-400 py-3 flex items-center gap-3 hover:text-red-400 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-inter text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-margin pb-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="mb-10">
+<h1 class="font-headline-md text-display-lg text-primary tracking-tight">Access Request</h1>
+<p class="text-on-surface-variant mt-2 max-w-2xl">Submit a formal request for elevated biometric clearance or restricted document access. All requests are logged and audited for security compliance.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Request Form Card -->
+<div class="lg:col-span-7 space-y-gutter">
+<div class="glass-panel p-8 rounded-xl shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500/20 via-cyan-400 to-cyan-500/20"></div>
+<form class="space-y-6">
+<!-- Document Title (Read-only) -->
+<div class="space-y-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-widest font-bold">Target Resource</label>
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-lg p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<div class="text-primary font-bold">Secure Core Protocol v4.2</div>
+<div class="text-on-surface-variant text-xs font-code-data">ID: PRC-8829-X-BETA</div>
+</div>
+<div class="ml-auto">
+<span class="px-2 py-1 bg-error-container/30 border border-error/50 text-error text-[10px] font-bold rounded uppercase tracking-tighter">Level 5 Only</span>
+</div>
+</div>
+</div>
+<!-- Reason for Request -->
+<div class="space-y-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-widest font-bold">Reason for Request</label>
+<textarea class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg p-4 text-on-surface focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim outline-none transition-all resize-none placeholder-slate-600" placeholder="Please provide detailed justification for requiring access to this secure resource..." rows="5"></textarea>
+</div>
+<!-- Urgency & Department -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-widest font-bold">Urgency Level</label>
+<select class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg p-4 text-on-surface focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim outline-none appearance-none">
+<option>Standard (3-5 Business Days)</option>
+<option>Priority (24 Hours)</option>
+<option>Critical (System Failure/Audit)</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-widest font-bold">Request Duration</label>
+<select class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg p-4 text-on-surface focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim outline-none appearance-none">
+<option>Temporary (24 Hours)</option>
+<option>Short Term (7 Days)</option>
+<option>Permanent Clearance</option>
+</select>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-4 rounded-lg flex items-center justify-center gap-2 transition-all transform active:scale-[0.98] shadow-lg shadow-cyan-900/20" type="button">
+<span>Submit Request</span>
+<span class="material-symbols-outlined text-xl" data-icon="send">send</span>
+</button>
+<p class="text-[10px] text-center text-on-surface-variant mt-4 italic font-code-data">By clicking submit, you acknowledge that all access and attempted usage is monitored and recorded.</p>
+</div>
+</form>
+</div>
+</div>
+<!-- Status Sidebar -->
+<div class="lg:col-span-5 space-y-gutter">
+<!-- Pending Request Status -->
+<div class="glass-panel rounded-xl shadow-2xl relative overflow-hidden">
+<div class="p-6 border-b border-surface-container-highest flex justify-between items-center">
+<h3 class="font-headline-md text-lg text-primary">Pending Request</h3>
+<span class="px-2 py-1 bg-cyan-500/10 border border-cyan-400 text-cyan-400 text-[10px] font-bold rounded-full animate-pulse">UNDER REVIEW</span>
+</div>
+<div class="p-6 space-y-6">
+<!-- Visual Indicator -->
+<div class="relative h-48 rounded-lg overflow-hidden bg-slate-950/50 border border-surface-container-highest group">
+<img alt="Security Matrix Graphic" class="w-full h-full object-cover opacity-30 mix-blend-luminosity group-hover:opacity-40 transition-opacity" data-alt="A high-tech digital security landscape with glowing circuit board patterns and data streams flowing in deep blue and cyan. The image has a heavy technical aesthetic with sharp lines and floating UI elements suggesting a complex encryption process. The lighting is low-key, focused on the vibrant neon glows against a dark navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoTuT_00lPsnNewOxqxPVI15MRNoliYZzmM2CWxQZqfLc-Vvb7Dud92gg8QGmvDXxbNmoGWIVM7S2KlkaUs30Yfb_72Lg78qwpgFFonw2MmsKGzIxwpBwULxnGNK6ce_c9UnmwFfW1yEEYRtLb6OYMzLkDz6s4G6-7rqQ0P6HfMUW5K-75_NFJUBpPpkC0evgZH51GhE6v9cUU8Fnib2k7sCLIreaSCm1WPIdFTuxNSeOLCpkFebRI-IvR-eJSXMnAdiwfsN8rQQPt"/>
+<div class="scanning-line"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+<span class="material-symbols-outlined text-4xl text-cyan-400 mb-2" data-icon="security">security</span>
+<div class="text-xs font-code-data text-cyan-400/80 uppercase tracking-widest">Biometric Verification in Progress</div>
+<div class="mt-4 w-32 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-cyan-400 w-2/3"></div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-label-caps text-slate-500 font-bold uppercase tracking-widest mb-1">Resource</p>
+<p class="text-primary font-bold text-sm">Mainframe Access - Sector 7G</p>
+</div>
+<div class="text-right">
+<p class="text-label-caps text-slate-500 font-bold uppercase tracking-widest mb-1">Date</p>
+<p class="text-primary font-code-data text-sm">Oct 24, 09:41 AM</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-surface-container-highest">
+<p class="text-label-caps text-slate-500 font-bold uppercase tracking-widest mb-2">Admin Note</p>
+<p class="text-sm text-on-surface italic">"Awaiting secondary verification from Department Head. Please remain logged in for immediate notification."</p>
+</div>
+</div>
+<button class="w-full border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/5 py-3 rounded-lg text-sm font-bold transition-all">
+                                Cancel Current Request
+                            </button>
+</div>
+</div>
+<!-- Guidelines Card -->
+<div class="glass-panel p-6 rounded-xl border-l-4 border-l-cyan-400">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-cyan-400" data-icon="info">info</span>
+<h4 class="font-headline-md text-sm text-primary uppercase tracking-widest">Security Protocols</h4>
+</div>
+<ul class="space-y-3">
+<li class="flex gap-3 text-xs text-on-surface-variant">
+<span class="text-cyan-400">•</span>
+<span>Requests are valid for a maximum of 30 days unless specified as permanent.</span>
+</li>
+<li class="flex gap-3 text-xs text-on-surface-variant">
+<span class="text-cyan-400">•</span>
+<span>Multi-factor biometric re-authentication will be required upon approval.</span>
+</li>
+<li class="flex gap-3 text-xs text-on-surface-variant">
+<span class="text-cyan-400">•</span>
+<span>Access logs are synchronized with global enterprise security nodes.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

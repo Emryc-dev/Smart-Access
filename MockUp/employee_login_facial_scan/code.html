@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FaceAccess Enterprise - Secure Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#38debb",
+                      "tertiary-fixed-dim": "#b6c6ed",
+                      "tertiary-fixed": "#d8e2ff",
+                      "on-secondary-fixed": "#001b3e",
+                      "surface-dim": "#00132f",
+                      "on-surface-variant": "#bacac3",
+                      "on-secondary-container": "#ebf0ff",
+                      "tertiary-container": "#d8e2ff",
+                      "on-surface": "#d7e3ff",
+                      "surface-container-highest": "#233554",
+                      "primary-fixed": "#5ffbd6",
+                      "on-primary-container": "#00725e",
+                      "outline-variant": "#3c4a45",
+                      "primary-container": "#5ffbd6",
+                      "secondary": "#a9c7ff",
+                      "on-secondary": "#003064",
+                      "secondary-fixed-dim": "#a9c7ff",
+                      "secondary-container": "#026bd2",
+                      "surface": "#00132f",
+                      "on-secondary-fixed-variant": "#00468c",
+                      "surface-container-low": "#061b39",
+                      "on-tertiary-fixed": "#091b39",
+                      "tertiary": "#ffffff",
+                      "primary": "#ffffff",
+                      "on-tertiary-container": "#556486",
+                      "on-primary-fixed-variant": "#005142",
+                      "inverse-primary": "#006b58",
+                      "on-primary": "#00382d",
+                      "surface-variant": "#233554",
+                      "background": "#00132f",
+                      "error-container": "#93000a",
+                      "surface-tint": "#38debb",
+                      "surface-container-lowest": "#000e26",
+                      "outline": "#85948e",
+                      "surface-container": "#0b1f3d",
+                      "surface-container-high": "#172a48",
+                      "inverse-on-surface": "#1e304f",
+                      "inverse-surface": "#d7e3ff",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#d6e3ff",
+                      "on-tertiary": "#20304f",
+                      "on-error": "#690005",
+                      "on-background": "#d7e3ff",
+                      "on-tertiary-fixed-variant": "#374767",
+                      "on-primary-fixed": "#002019",
+                      "error": "#ffb4ab",
+                      "surface-bright": "#273958"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "64px",
+                      "margin": "32px",
+                      "xs": "8px",
+                      "sm": "16px",
+                      "lg": "40px",
+                      "gutter": "24px",
+                      "md": "24px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "code-data": ["Space Grotesk"],
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-main": ["Inter"],
+                      "label-caps": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "code-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9) 0%, rgba(17, 34, 64, 0.6) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(35, 53, 84, 0.5);
+        }
+        .digital-mesh {
+            background-image: radial-gradient(rgba(77, 150, 255, 0.1) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #38debb, transparent);
+            box-shadow: 0 0 15px #38debb;
+            animation: scan 3s infinite ease-in-out;
+        }
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(320px); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-background font-body-main text-on-background min-h-screen overflow-hidden flex flex-col items-center justify-center digital-mesh">
+<!-- Header / Brand Identity -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-margin h-16 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50 z-50 shadow-xl shadow-slate-950/50">
+<div class="flex items-center gap-xs">
+<span class="text-xl font-bold tracking-tighter text-cyan-400">FaceAccess Enterprise</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex flex-col items-end">
+<span class="font-inter tracking-wide text-sm text-cyan-400">Security Node 04</span>
+<span class="text-[10px] text-slate-400 font-label-caps uppercase">System Active</span>
+</div>
+<span class="material-symbols-outlined text-cyan-400" data-icon="security" data-weight="fill" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+</header>
+<!-- Main Container -->
+<main class="w-full max-w-4xl px-margin flex flex-col items-center gap-lg">
+<!-- Camera Container -->
+<div class="relative w-full max-w-2xl aspect-[4/3] glass-panel rounded-xl overflow-hidden shadow-2xl shadow-black/60 group">
+<!-- Simulated Camera Feed -->
+<img alt="Employee Feed" class="w-full h-full object-cover opacity-60 grayscale-[0.5]" data-alt="A close-up portrait of a professional individual positioned within a facial recognition interface. The scene is lit with cool-toned studio lights that cast soft shadows, creating a high-tech corporate atmosphere. Overlaying the person is a sophisticated cyan digital blueprint and mesh grid that tracks facial contours. The background is a dimly lit high-security data center with blurred server racks and blue LED indicators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6jw7-IRQB-PJvIdi04F-oyhidvSkXT1-ilSmIg30f1D0JBr74NjshY6cAqJ5FI-wff3XaZVUA_9-3YcV0PecB5zut5ftj8tuJVhGBrHHZHxDxiwHguFNTWMz6GBzXIjU62SIFEvb-ivl3KmH0PjQnzZ6Rjkm2jNK-uGYEdL3NumOUgPQPfCSYNL5oprSZXk9u5zujqzpHV6fhZETEMNyDgg83MrDwRr0avC26szoykBqVa5x5TcHEXtxzeRp0AmoYJDSBGwHT1ZB1"/>
+<!-- Face Detection Overlay Frame -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="relative w-64 h-80 border-2 border-primary-fixed-dim/30 rounded-[40px] flex items-center justify-center transition-all duration-500 group-hover:scale-105">
+<!-- Corners -->
+<div class="absolute top-0 left-0 w-12 h-12 border-t-4 border-l-4 border-primary-fixed-dim rounded-tl-3xl shadow-[0_0_15px_rgba(56,222,187,0.4)]"></div>
+<div class="absolute top-0 right-0 w-12 h-12 border-t-4 border-r-4 border-primary-fixed-dim rounded-tr-3xl shadow-[0_0_15px_rgba(56,222,187,0.4)]"></div>
+<div class="absolute bottom-0 left-0 w-12 h-12 border-b-4 border-l-4 border-primary-fixed-dim rounded-bl-3xl shadow-[0_0_15px_rgba(56,222,187,0.4)]"></div>
+<div class="absolute bottom-0 right-0 w-12 h-12 border-b-4 border-r-4 border-primary-fixed-dim rounded-br-3xl shadow-[0_0_15px_rgba(56,222,187,0.4)]"></div>
+<!-- Scan line animation -->
+<div class="scan-line absolute top-0 left-0 right-0 w-full opacity-50"></div>
+</div>
+</div>
+<!-- UI Overlay Info -->
+<div class="absolute top-sm left-sm right-sm flex justify-between items-start">
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-xs bg-slate-950/60 backdrop-blur-md px-sm py-1.5 rounded-full border border-primary-fixed-dim/20">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[16px]" data-icon="videocam">videocam</span>
+<span class="font-label-caps text-primary-fixed-dim text-[10px]">CAMERA READY</span>
+</div>
+</div>
+<div class="bg-slate-950/60 backdrop-blur-md px-sm py-1.5 rounded-full border border-primary-fixed-dim/20">
+<span class="font-code-data text-primary-fixed-dim text-[10px]">LATENCY: 12ms</span>
+</div>
+</div>
+<div class="absolute bottom-sm left-1/2 -translate-x-1/2 w-full max-w-md px-sm">
+<div class="bg-slate-950/80 backdrop-blur-xl p-md rounded-xl border border-slate-800 flex flex-col gap-sm items-center">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="face">face</span>
+<span class="font-label-caps text-on-surface">FACE DETECTED</span>
+</div>
+<div class="w-px h-4 bg-slate-700"></div>
+<div class="flex items-center gap-xs opacity-50">
+<span class="material-symbols-outlined text-on-surface" data-icon="hourglass_empty">hourglass_empty</span>
+<span class="font-label-caps text-on-surface">VERIFICATION IN PROGRESS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Section -->
+<div class="w-full max-w-2xl flex flex-col gap-md items-center">
+<div class="flex gap-md w-full">
+<button class="flex-1 h-14 bg-primary-fixed-dim text-on-secondary-fixed font-headline-md text-headline-md rounded-lg flex items-center justify-center gap-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary-fixed-dim/20">
+<span class="material-symbols-outlined" data-icon="center_focus_strong">center_focus_strong</span>
+                    Start facial scan
+                </button>
+<button class="px-lg h-14 border border-primary-fixed-dim/40 text-primary-fixed-dim font-headline-md text-headline-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary-fixed-dim/10 active:scale-95 transition-all">
+                    Cancel
+                </button>
+</div>
+<!-- Security Note -->
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container-low rounded-full border border-surface-container-highest">
+<span class="material-symbols-outlined text-primary-fixed-dim text-body-main" data-icon="lock" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="text-on-surface-variant font-label-caps">Your identity is verified securely</span>
+</div>
+<!-- Footer Links -->
+<a class="text-sm text-slate-500 hover:text-primary-fixed-dim transition-colors font-body-main mt-sm" href="#">
+                Contact administrator if login fails
+            </a>
+</div>
+</main>
+<!-- Side Decoration (Systems Monitor Style) -->
+<aside class="fixed right-margin top-1/2 -translate-y-1/2 hidden xl:flex flex-col gap-md w-64">
+<div class="glass-panel p-md rounded-xl flex flex-col gap-sm">
+<h3 class="font-label-caps text-slate-400 text-[10px]">SYSTEM BIOMETRICS</h3>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center text-[11px] font-code-data">
+<span class="text-slate-500">ACCURACY</span>
+<span class="text-primary-fixed-dim">99.98%</span>
+</div>
+<div class="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
+<div class="bg-primary-fixed-dim h-full w-[99%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center text-[11px] font-code-data">
+<span class="text-slate-500">LIVENESS</span>
+<span class="text-primary-fixed-dim">STABLE</span>
+</div>
+<div class="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
+<div class="bg-primary-fixed-dim h-full w-[85%]"></div>
+</div>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl flex flex-col gap-sm">
+<h3 class="font-label-caps text-slate-400 text-[10px]">SESSION METADATA</h3>
+<div class="text-[10px] font-code-data text-on-surface-variant space-y-1">
+<p>NODE: DC-NORTH-V09</p>
+<p>PROTOCOL: AES-256-GCM</p>
+<p>IP: 192.168.1.104</p>
+<p>TS: 2024-05-24T14:22:01Z</p>
+</div>
+</div>
+</aside>
+<footer class="fixed bottom-0 left-0 w-full h-12 flex items-center justify-center text-[10px] font-label-caps text-slate-600 tracking-widest bg-slate-950/20 backdrop-blur-sm">
+        ENTERPRISE BIOMETRIC ACCESS SYSTEM © 2024 SECURITY CORE
+    </footer>
+</body></html>

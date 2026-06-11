@@ -1,0 +1,11 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<section class="form-panel glass-card danger-zone">
+    <p class="eyebrow">Confirm deletion</p>
+    <h1>Delete {{ object }}?</h1>
+    <p class="muted">This action removes the record from the management system.</p>
+    <form method="post">{% csrf_token %}<button class="danger-button">Delete</button><a class="ghost-button"
+            href="{% url cancel_url %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

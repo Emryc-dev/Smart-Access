@@ -1,0 +1,29 @@
+{% extends "employee/base_employee.html" %}
+{% block content %}
+<div class="page-title">
+  <div><p class="eyebrow">Request History</p><h1>My access requests</h1><p class="muted">Follow administrator decisions on exceptional document access.</p></div>
+</div>
+<form class="filters glass-card" method="get">
+  <div class="filter-field"><span class="material-symbols-outlined">search</span><input name="q" placeholder="Search document, department, comment" value="{{ request.GET.q }}"></div>
+  <select name="status">
+    <option value="">All statuses</option>
+    {% for value,label in status_choices %}
+      <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="ghost-button"><span class="material-symbols-outlined">tune</span>Filter</button>
+  <a class="ghost-button" href="{% url 'access_requests:my_requests' %}"><span class="material-symbols-outlined">restart_alt</span>Reset</a>
+</form>
+<div class="glass-card panel table-wrap">
+  <table>
+    <thead><tr><th>Document</th><th>Department</th><th>Status</th><th>Created</th><th>Comment</th></tr></thead>
+    <tbody>
+      {% for item in requests %}
+      <tr><td>{{ item.document }}</td><td>{{ item.document.department }}</td><td><span class="badge {{ item.status }}">{{ item.get_status_display }}</span></td><td>{{ item.created_at|date:"M d, Y H:i" }}</td><td>{{ item.admin_comment|default:"-" }}</td></tr>
+      {% empty %}
+      <tr><td colspan="5">No requests yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

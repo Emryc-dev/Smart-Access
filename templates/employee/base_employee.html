@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block body %}
+<aside class="employee-sidebar">
+  <div class="brand employee-brand">
+    <div class="brand-mark"><span class="material-symbols-outlined">shield_person</span></div>
+    <strong>Smart Access</strong>
+    <span>Employee Portal</span>
+  </div>
+  <nav>
+    <a href="{% url 'documents:employee_dashboard' %}" class="{% if request.resolver_match.url_name == 'employee_dashboard' %}active{% endif %}">
+      <span class="material-symbols-outlined">dashboard</span><span data-i18n="nav.dashboard">Dashboard</span>
+    </a>
+    <a href="{% url 'documents:employee_documents' %}" class="{% if request.resolver_match.url_name == 'employee_documents' %}active{% endif %}">
+      <span class="material-symbols-outlined">description</span><span data-i18n="nav.documents">Documents</span>
+    </a>
+    <a href="{% url 'access_requests:my_requests' %}" class="{% if request.resolver_match.app_name == 'access_requests' %}active{% endif %}">
+      <span class="material-symbols-outlined">assignment</span><span data-i18n="nav.history">History</span>
+    </a>
+    <a href="{% url 'documents:employee_settings' %}" class="{% if request.resolver_match.url_name == 'employee_settings' %}active{% endif %}">
+      <span class="material-symbols-outlined">settings</span><span data-i18n="nav.settings">Settings</span>
+    </a>
+  </nav>
+  <div class="employee-sidebar-card">
+    <div class="sidebar-scan-box">
+      {% if request.employee.photo %}
+        <img src="{{ request.employee.photo.url }}" alt="{{ request.employee.full_name }}">
+      {% else %}
+        <span class="material-symbols-outlined">fingerprint</span>
+      {% endif %}
+      <i></i>
+    </div>
+    <b>{{ request.employee.full_name|default:"Verified user" }}</b>
+    <small data-i18n="portal.level">Level 4 Access</small>
+  </div>
+  <a class="employee-logout" href="{% url 'face_auth:employee_logout' %}">
+    <span class="material-symbols-outlined">logout</span><span data-i18n="nav.logout">Logout</span>
+  </a>
+</aside>
+
+<div class="employee-app-shell">
+  <header class="employee-topbar">
+    <a class="brand-inline" href="{% url 'documents:employee_dashboard' %}"><span class="material-symbols-outlined">shield_person</span>Smart Access</a>
+    <nav class="employee-top-links">
+      <span>Dashboard</span>
+      <a href="{% url 'access_requests:my_requests' %}">Support</a>
+    </nav>
+    <div class="employee-top-actions">
+      <button class="icon-button" title="Notifications"><span class="material-symbols-outlined">notifications</span><i></i></button>
+      <div class="operator">
+        <div><b>{{ request.employee.full_name|default:"Employee" }}</b><small>{{ request.employee.department|default:"Verified user" }}</small></div>
+        {% if request.employee.photo %}
+          <img class="avatar-img" src="{{ request.employee.photo.url }}" alt="{{ request.employee.full_name }}">
+        {% else %}
+          <span class="avatar-initial">{{ request.employee.first_name|first|upper }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="employee-shell">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

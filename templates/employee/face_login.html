@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Employee Face Login{% endblock %}
+{% block body %}
+<main class="face-login mesh-bg">
+  <header class="scan-header">
+    <strong><span class="material-symbols-outlined">verified_user</span>Smart Access</strong>
+    <div class="scan-header-status"><span>Security Node 04</span><small>System Active</small><span class="material-symbols-outlined">security</span></div>
+    <a href="{% url 'accounts:login' %}">Admin Login</a>
+  </header>
+  <section class="scan-area">
+    <div class="camera-panel glass-card">
+      <video id="face-video" class="no-mirror" autoplay playsinline></video>
+      <canvas id="face-canvas" hidden></canvas>
+      <div class="face-frame"><div class="scan-line"></div></div>
+      <div class="camera-status"><span class="material-symbols-outlined">videocam</span><b>Camera ready</b></div>
+      <div class="camera-metrics"><span>LATENCY: 12ms</span><span>LIVENESS: STABLE</span></div>
+    </div>
+    <div class="scan-controls">
+      <p class="eyebrow">Biometric checkpoint</p>
+      <h1>Facial recognition access</h1>
+      <p class="muted">Look into the camera and start a secure scan to open your employee document portal.</p>
+      <button class="primary-button large" id="start-scan" data-scan-url="{% url 'face_auth:scan' %}"><span class="material-symbols-outlined">center_focus_strong</span>Start facial scan</button>
+      <p id="scan-message" class="scan-message"></p>
+      <div class="security-note"><span class="material-symbols-outlined">lock</span>Your identity is verified securely</div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/face-capture.js' %}"></script>{% endblock %}

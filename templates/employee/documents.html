@@ -1,0 +1,72 @@
+{% extends "employee/base_employee.html" %}
+{% block title %}Secure Documents - Smart Access{% endblock %}
+{% block content %}
+<header class="employee-page-header">
+  <div>
+    <h1>Secure Document Repository</h1>
+    <p class="muted">Access authorized enterprise documentation and request clearance for restricted departmental assets.</p>
+  </div>
+  <form class="employee-filter-actions" method="get">
+    <div class="filter-field"><span class="material-symbols-outlined">search</span><input name="q" placeholder="Search documents" value="{{ request.GET.q }}"></div>
+    <select name="scope">
+      <option value="all" {% if scope == "all" %}selected{% endif %}>All documents</option>
+      <option value="authorized" {% if scope == "authorized" %}selected{% endif %}>Authorized</option>
+      <option value="exceptional" {% if scope == "exceptional" %}selected{% endif %}>Exceptional</option>
+      <option value="restricted" {% if scope == "restricted" %}selected{% endif %}>Restricted</option>
+    </select>
+    <select name="confidentiality">
+      <option value="">All levels</option>
+      {% for value,label in confidentiality_choices %}
+        <option value="{{ value }}" {% if request.GET.confidentiality == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button class="ghost-button"><span class="material-symbols-outlined">tune</span>Filter</button>
+    <a class="ghost-button" href="{% url 'documents:employee_documents' %}"><span class="material-symbols-outlined">restart_alt</span>Reset</a>
+  </form>
+</header>
+
+{% if scope == "all" or scope == "authorized" %}
+<section class="repository-section">
+  <div class="portal-section-heading">
+    <h2><span class="material-symbols-outlined">verified_user</span>Authorized Documents</h2>
+  </div>
+  <div class="portal-doc-grid">
+    {% for doc in department_documents %}
+      {% include "partials/document_card.html" with doc=doc locked=False %}
+    {% empty %}
+      <div class="empty-state compact glass-card"><span class="material-symbols-outlined">folder_off</span><p>No department documents yet.</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if scope == "all" or scope == "exceptional" %}
+<section class="repository-section">
+  <div class="portal-section-heading">
+    <h2><span class="material-symbols-outlined">lock_open</span>Approved Exceptional Documents</h2>
+  </div>
+  <div class="portal-doc-grid">
+    {% for doc in exceptional_documents %}
+      {% include "partials/document_card.html" with doc=doc locked=False %}
+    {% empty %}
+      <div class="empty-state compact glass-card"><span class="material-symbols-outlined">rule</span><p>No approved exceptions.</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if scope == "all" or scope == "restricted" %}
+<section class="repository-section">
+  <div class="portal-section-heading">
+    <h2><span class="material-symbols-outlined danger-icon">lock</span>Restricted Documents</h2>
+  </div>
+  <div class="portal-doc-grid">
+    {% for doc in locked_documents %}
+      {% include "partials/document_card.html" with doc=doc locked=True %}
+    {% empty %}
+      <div class="empty-state compact glass-card"><span class="material-symbols-outlined">verified_user</span><p>No restricted documents visible.</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

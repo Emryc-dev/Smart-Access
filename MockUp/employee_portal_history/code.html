@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#233554",
+                        "surface-container-lowest": "#000e26",
+                        "surface-tint": "#38debb",
+                        "primary-container": "#5ffbd6",
+                        "surface": "#00132f",
+                        "on-surface-variant": "#bacac3",
+                        "on-background": "#d7e3ff",
+                        "surface-container-high": "#172a48",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#a9c7ff",
+                        "on-secondary-fixed-variant": "#00468c",
+                        "outline-variant": "#3c4a45",
+                        "on-tertiary": "#20304f",
+                        "on-surface": "#d7e3ff",
+                        "on-error": "#690005",
+                        "secondary-container": "#026bd2",
+                        "primary-fixed": "#5ffbd6",
+                        "tertiary-container": "#d8e2ff",
+                        "surface-container": "#0b1f3d",
+                        "on-secondary-fixed": "#001b3e",
+                        "background": "#00132f",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-secondary": "#003064",
+                        "tertiary-fixed": "#d8e2ff",
+                        "error-container": "#93000a",
+                        "inverse-surface": "#d7e3ff",
+                        "tertiary-fixed-dim": "#b6c6ed",
+                        "on-primary-fixed": "#002019",
+                        "surface-bright": "#273958",
+                        "on-secondary-container": "#ebf0ff",
+                        "tertiary": "#ffffff",
+                        "primary-fixed-dim": "#38debb",
+                        "outline": "#85948e",
+                        "on-tertiary-fixed-variant": "#374767",
+                        "on-tertiary-container": "#556486",
+                        "primary": "#ffffff",
+                        "secondary-fixed-dim": "#a9c7ff",
+                        "on-primary-fixed-variant": "#005142",
+                        "inverse-on-surface": "#1e304f",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#00725e",
+                        "on-primary": "#00382d",
+                        "surface-container-low": "#061b39",
+                        "surface-container-highest": "#233554",
+                        "on-tertiary-fixed": "#091b39",
+                        "surface-dim": "#00132f",
+                        "inverse-primary": "#006b58"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "40px",
+                        "sm": "16px",
+                        "xs": "8px",
+                        "gutter": "24px",
+                        "xl": "64px",
+                        "base": "4px",
+                        "md": "24px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "display-lg": ["Inter"],
+                        "body-main": ["Inter"],
+                        "code-data": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "code-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9) 0%, rgba(17, 34, 64, 0.6) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(35, 53, 84, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-main selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-slate-800 bg-slate-900/90 backdrop-blur-2xl shadow-2xl shadow-black/40 flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="text-lg font-black bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent font-headline-md">FaceAccess</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-label-caps">Enterprise Security</p>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center text-slate-400 py-3 px-6 hover:bg-slate-800/30 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center text-slate-400 py-3 px-6 hover:bg-slate-800/30 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="group">group</span>
+<span class="font-inter text-sm font-medium">Employees</span>
+</a>
+<a class="flex items-center text-slate-400 py-3 px-6 hover:bg-slate-800/30 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="domain">domain</span>
+<span class="font-inter text-sm font-medium">Departments</span>
+</a>
+<a class="flex items-center text-slate-400 py-3 px-6 hover:bg-slate-800/30 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="description">description</span>
+<span class="font-inter text-sm font-medium">Documents</span>
+</a>
+<a class="flex items-center text-slate-400 py-3 px-6 hover:bg-slate-800/30 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="lock_open">lock_open</span>
+<span class="font-inter text-sm font-medium">Access Requests</span>
+</a>
+<a class="flex items-center bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 py-3 px-6 transition-all duration-300" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="assignment">assignment</span>
+<span class="font-inter text-sm font-medium">Access Logs</span>
+</a>
+<a class="flex items-center text-slate-400 py-3 px-6 hover:bg-slate-800/30 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="settings">settings</span>
+<span class="font-inter text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6 border-t border-slate-800 pt-6">
+<div class="flex items-center mb-6">
+<img alt="System Admin" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant" data-alt="A professional close-up of a high-tech security administrator profile photo. The lighting is low-key with cool blue ambient light reflecting off a glass surface. The administrator wears a modern charcoal uniform with subtle embroidered tech logos. The background is a soft-focus server room with blinking cyan and white LED lights, creating an atmosphere of professional vigilance and advanced technological infrastructure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAQGKBc9x8UYP5_ki9Xym7VNY6VJeyv5SldFPIu0uiqiMXUB1ZsqfhAc9r6AY-oTkZJ0THVFGQpKu6BZq41Gz0zDXS3sFkkx4uvJ-srlNtGxzYxMMsvFRgC6hQoQN_X8qd9zEwMYd8DLFZjyS-RQ3_QH2OOyy1xSz-ed38ODscOCX3FJ-e3zWwoGDN8s0r0FZzU2X3UyVc5g-9bocp98tTPyrgWA1c7QuWzEX87j6GJcZpqCjzQ5Qw0MQ4M64tBGvO9QNMvTlVQRZN"/>
+<div class="ml-3">
+<p class="text-sm font-semibold text-on-surface">System Admin</p>
+<p class="text-[10px] text-slate-500">ID: EA-9921</p>
+</div>
+</div>
+<button class="flex items-center w-full text-slate-400 py-2 hover:text-error transition-colors">
+<span class="material-symbols-outlined mr-2 text-[18px]" data-icon="logout">logout</span>
+<span class="font-inter text-sm font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-8 h-16 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50 shadow-xl shadow-slate-950/50">
+<div class="flex items-center gap-4">
+<h2 class="text-cyan-400 font-headline-md text-xl font-bold tracking-tighter">Access History</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<input class="bg-slate-900 border border-slate-800 text-on-surface text-sm rounded-lg px-10 py-2 w-64 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none transition-all" placeholder="Search logs..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[20px]" data-icon="search">search</span>
+</div>
+<button class="text-slate-400 hover:text-cyan-300 transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<div class="p-margin">
+<!-- Filter Bar -->
+<div class="glass-card rounded-xl p-6 mb-8 flex flex-wrap items-end gap-gutter">
+<div class="flex-1 min-w-[240px]">
+<label class="block text-xs font-label-caps text-slate-500 mb-2 uppercase">Date Range</label>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<input class="w-full bg-background border border-surface-variant rounded-lg px-4 py-2 text-sm text-on-surface focus:border-cyan-400 outline-none" type="date"/>
+</div>
+<div class="flex items-center text-slate-500">to</div>
+<div class="relative flex-1">
+<input class="w-full bg-background border border-surface-variant rounded-lg px-4 py-2 text-sm text-on-surface focus:border-cyan-400 outline-none" type="date"/>
+</div>
+</div>
+</div>
+<div class="w-48">
+<label class="block text-xs font-label-caps text-slate-500 mb-2 uppercase">Event Type</label>
+<select class="w-full bg-background border border-surface-variant rounded-lg px-4 py-2 text-sm text-on-surface focus:border-cyan-400 outline-none appearance-none">
+<option>All Events</option>
+<option>Login</option>
+<option>Document Access</option>
+<option>System Change</option>
+</select>
+</div>
+<div class="w-48">
+<label class="block text-xs font-label-caps text-slate-500 mb-2 uppercase">Status</label>
+<select class="w-full bg-background border border-surface-variant rounded-lg px-4 py-2 text-sm text-on-surface focus:border-cyan-400 outline-none appearance-none">
+<option>All Statuses</option>
+<option>Success</option>
+<option>Failed</option>
+<option>Pending</option>
+</select>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2 rounded-lg font-semibold flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                    Apply Filters
+                </button>
+<button class="border border-surface-variant text-slate-400 px-6 py-2 rounded-lg font-semibold hover:bg-slate-800/30 transition-all">
+                    Reset
+                </button>
+</div>
+<!-- Table Section -->
+<div class="glass-card rounded-xl overflow-hidden shadow-2xl">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 border-b border-surface-variant">
+<th class="px-6 py-4 text-xs font-label-caps text-slate-400 uppercase tracking-widest">Event</th>
+<th class="px-6 py-4 text-xs font-label-caps text-slate-400 uppercase tracking-widest">Resource</th>
+<th class="px-6 py-4 text-xs font-label-caps text-slate-400 uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-xs font-label-caps text-slate-400 uppercase tracking-widest">IP Address</th>
+<th class="px-6 py-4 text-xs font-label-caps text-slate-400 uppercase tracking-widest text-right">Timestamp</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/30">
+<!-- Success Log -->
+<tr class="hover:bg-cyan-500/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded bg-cyan-500/10 flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-cyan-400 text-[18px]" data-icon="login">login</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Login</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-300">Auth Gateway Terminal 04</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                    Success
+                                </span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-400">192.168.1.104</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="text-sm text-on-surface">Oct 24, 2023</div>
+<div class="text-[11px] text-slate-500 font-code-data">14:32:05 UTC</div>
+</td>
+</tr>
+<!-- Denied Log -->
+<tr class="hover:bg-error/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded bg-error/10 flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-error text-[18px]" data-icon="folder_lock">lock</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Document Access</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-300">secure_vault/q4_projections.pdf</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error/10 text-error border border-error/20">
+                                    Denied
+                                </span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-400">10.0.0.15</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="text-sm text-on-surface">Oct 24, 2023</div>
+<div class="text-[11px] text-slate-500 font-code-data">13:11:44 UTC</div>
+</td>
+</tr>
+<!-- Pending Log -->
+<tr class="hover:bg-amber-500/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded bg-amber-500/10 flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-amber-500 text-[18px]" data-icon="sync">sync</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Biometric Verification</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-300">Elevator C Face Scanner</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                                    Pending
+                                </span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-400">Local Hardware</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="text-sm text-on-surface">Oct 24, 2023</div>
+<div class="text-[11px] text-slate-500 font-code-data">12:55:01 UTC</div>
+</td>
+</tr>
+<!-- Success Log -->
+<tr class="hover:bg-cyan-500/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded bg-cyan-500/10 flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-cyan-400 text-[18px]" data-icon="description">description</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Document Access</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-300">HR/Benefits_2024.docx</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                    Success
+                                </span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-400">192.168.1.104</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="text-sm text-on-surface">Oct 24, 2023</div>
+<div class="text-[11px] text-slate-500 font-code-data">09:44:12 UTC</div>
+</td>
+</tr>
+<!-- Success Log -->
+<tr class="hover:bg-cyan-500/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded bg-cyan-500/10 flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-cyan-400 text-[18px]" data-icon="login">login</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Login</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-300">Auth Gateway Terminal 04</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                    Success
+                                </span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-code-data text-slate-400">192.168.1.104</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="text-sm text-on-surface">Oct 24, 2023</div>
+<div class="text-[11px] text-slate-500 font-code-data">08:30:00 UTC</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="bg-surface-container/50 px-6 py-4 flex items-center justify-between border-t border-surface-variant">
+<p class="text-xs text-slate-500 font-label-caps">Showing 1 to 5 of 432 entries</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-variant text-slate-500 hover:text-cyan-400 hover:border-cyan-400 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-cyan-500 text-slate-950 font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-variant text-slate-400 hover:text-cyan-400 transition-all text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-variant text-slate-400 hover:text-cyan-400 transition-all text-xs">3</button>
+<span class="text-slate-600 self-center">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-variant text-slate-400 hover:text-cyan-400 transition-all text-xs">87</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-variant text-slate-500 hover:text-cyan-400 hover:border-cyan-400 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Statistics -->
+<div class="mt-margin grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="glass-card rounded-xl p-6 border-l-4 border-l-cyan-400">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-label-caps text-slate-400 uppercase tracking-widest">Uptime Activity</span>
+<span class="material-symbols-outlined text-cyan-400" data-icon="bolt">bolt</span>
+</div>
+<div class="text-3xl font-display-lg text-on-surface mb-2">99.98%</div>
+<div class="text-xs text-cyan-400/80">Optimal performance detected across all terminals.</div>
+</div>
+<div class="glass-card rounded-xl p-6 border-l-4 border-l-error">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-label-caps text-slate-400 uppercase tracking-widest">Flagged Attempts</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="text-3xl font-display-lg text-on-surface mb-2">02</div>
+<div class="text-xs text-error/80">Manual review required for restricted zone access.</div>
+</div>
+<div class="glass-card rounded-xl p-6 border-l-4 border-l-secondary-container">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-label-caps text-slate-400 uppercase tracking-widest">Data Processed</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="database">database</span>
+</div>
+<div class="text-3xl font-display-lg text-on-surface mb-2">1.2 TB</div>
+<div class="text-xs text-slate-500">Total biometric telemetry logged this month.</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Biometric Indicator Background Element -->
+<div class="fixed bottom-10 right-10 w-64 h-64 opacity-5 pointer-events-none overflow-hidden rounded-full border border-cyan-400">
+<div class="w-full h-1 bg-cyan-400 absolute top-0 left-0 shadow-[0_0_15px_rgba(77,150,255,0.8)] animate-scan"></div>
+<img alt="Scanning Graphic" class="w-full h-full object-cover grayscale opacity-20" data-alt="A futuristic biometric scanning interface overlay. A ghostly, high-contrast human silhouette is centered in a circular frame. A glowing electric blue laser line sweeps vertically across the image. The aesthetic is deep-tech, with faint circuit board patterns and data streams visible in the dark blue background, evoking advanced facial recognition technology and secure digital identity verification." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCca_EPwR7vKF2WW4X9qz0DNr_jkzuNoguSMC_ABifWFBrZH7WwFyVuWPWc4XEeS0qclb8-PWsExn4x78oj6beBrL9o0ZfBwgIXCRBmx9v_uLZFsrK8hVZlfMwb-SjjtqEvBvvZsNUZ5SgyU3hJvOdXL4rKV2BzzoNgdjKS6nC9vJv7vljCfVOtx-zqLMfOSNF7PvGkryKkRkXgvaDJUlCqrcOMmj1eCLiJB1knWhayAzEpRa6P8mrEXlGu118EqOZAxVGchaaCCDaZ"/>
+</div>
+<style>
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        .animate-scan {
+            animation: scan 3s linear infinite alternate;
+        }
+    </style>
+</body></html>

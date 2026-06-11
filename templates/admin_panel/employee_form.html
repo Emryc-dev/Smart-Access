@@ -1,0 +1,49 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title">
+  <div>
+    <p class="eyebrow">Facial Enrollment</p>
+    <h1>{% if employee %}Edit employee{% else %}Register new employee{% endif %}</h1>
+    <p class="muted">Capture identity data and generate the biometric profile used by facial authentication.</p>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="form-panel glass-card">
+  {% csrf_token %}
+  {% if form.errors %}
+    <div class="form-alert">
+      <strong>Employee was not saved.</strong>
+      <span>Please correct the errors below. If the problem is facial enrollment, capture one clear face only and make sure this face is not already registered.</span>
+      {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+      <ul class="errorlist form-error-summary">
+        {% for field in form %}
+          {% for error in field.errors %}
+            <li><b>{{ field.label }}:</b> {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <div class="form-grid two">
+    {% for field in form.visible_fields %}
+      <label>{{ field.label }} {{ field }} {{ field.errors }}</label>
+    {% endfor %}
+  </div>
+  {{ form.face_capture }}
+  {{ form.face_capture.errors }}
+  <div class="capture-card">
+    <video id="admin-video" class="no-mirror" autoplay playsinline></video>
+    <canvas id="admin-canvas" hidden></canvas>
+    <div class="scan-frame"><span></span></div>
+    <div class="camera-status"><span class="material-symbols-outlined">face</span><b>Enrollment camera</b></div>
+    <div class="capture-actions">
+      <button type="button" class="ghost-button" data-start-admin-camera><span class="material-symbols-outlined">videocam</span>Start camera</button>
+      <button type="button" class="ghost-button" data-capture-admin-face><span class="material-symbols-outlined">photo_camera</span>Capture face</button>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="primary-button"><span class="material-symbols-outlined">save</span>Save employee</button>
+    <a class="ghost-button" href="{% url 'employees:list' %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

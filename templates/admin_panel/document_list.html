@@ -1,0 +1,38 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title">
+  <div>
+    <p class="eyebrow">Document Vault</p>
+    <h1>Document control</h1>
+    <p class="muted">Upload, classify, and assign internal documents to secured departments.</p>
+  </div>
+  <a class="primary-button" href="{% url 'documents:upload' %}"><span class="material-symbols-outlined">upload_file</span>Upload document</a>
+</div>
+<form class="filters glass-card" method="get">
+  <div class="filter-field"><span class="material-symbols-outlined">search</span><input name="q" placeholder="Search title, description, department" value="{{ request.GET.q }}"></div>
+  <select name="department"><option value="">All departments</option>{% for d in departments %}<option value="{{ d.id }}" {% if request.GET.department == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>
+  <select name="confidentiality"><option value="">All levels</option>{% for value,label in confidentiality_choices %}<option value="{{ value }}" {% if request.GET.confidentiality == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <select name="active"><option value="">All states</option><option value="true" {% if request.GET.active == "true" %}selected{% endif %}>Active</option><option value="false" {% if request.GET.active == "false" %}selected{% endif %}>Inactive</option></select>
+  <button class="ghost-button"><span class="material-symbols-outlined">tune</span>Filter</button>
+  <a class="ghost-button" href="{% url 'documents:list' %}"><span class="material-symbols-outlined">restart_alt</span>Reset</a>
+</form>
+<div class="glass-card panel table-wrap">
+  <table>
+    <thead><tr><th>Title</th><th>Department</th><th>Confidentiality</th><th>Date</th><th>Active</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for doc in documents %}
+      <tr>
+        <td><span class="table-title-icon material-symbols-outlined">description</span><b>{{ doc.title }}</b><small>{{ doc.description|truncatechars:80 }}</small></td>
+        <td>{{ doc.department }}</td>
+        <td><span class="badge info">{{ doc.get_confidentiality_level_display }}</span></td>
+        <td>{{ doc.created_at|date:"M d, Y" }}</td>
+        <td><span class="badge {% if doc.is_active %}active{% else %}blocked{% endif %}">{{ doc.is_active|yesno:"Active,Inactive" }}</span></td>
+        <td class="actions"><a href="{% url 'documents:admin_document_detail' doc.id %}"><span class="material-symbols-outlined">visibility</span>Open</a><a href="{% url 'documents:edit' doc.id %}"><span class="material-symbols-outlined">edit</span>Edit</a><a href="{% url 'documents:delete' doc.id %}"><span class="material-symbols-outlined">delete</span>Delete</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No documents uploaded.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

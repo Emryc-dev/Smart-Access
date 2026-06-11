@@ -1,0 +1,8 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title"><div><p class="eyebrow">Request Review</p><h1>{{ status|title }} access request</h1></div></div>
+<section class="form-panel glass-card">
+  <div class="detail-list"><p><b>Employee:</b> {{ access_request.employee }}</p><p><b>Document:</b> {{ access_request.document }}</p><p><b>Reason:</b> {{ access_request.reason }}</p></div>
+  <form method="post" class="form-grid">{% csrf_token %}{% for field in form %}<label>{{ field.label }} {{ field }} {{ field.errors }}</label>{% endfor %}<button class="primary-button"><span class="material-symbols-outlined">{% if status == 'approved' %}check_circle{% else %}cancel{% endif %}</span>{{ status|title }} request</button></form>
+</section>
+{% endblock %}

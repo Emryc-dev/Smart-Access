@@ -1,0 +1,78 @@
+{% extends "employee/base_employee.html" %}
+{% block content %}
+<section class="document-detail glass-card">
+  <div class="card-icon"><span class="material-symbols-outlined">description</span></div>
+  <p class="eyebrow">Authorized Document</p>
+  <h1>{{ document.title }}</h1>
+  <p class="muted">{{ document.description }}</p>
+  <div class="detail-grid">
+    <div><span>Department</span><b>{{ document.department }}</b></div>
+    <div><span>Level</span><b>{{ document.get_confidentiality_level_display }}</b></div>
+    <div><span>Status</span><b>Authorized</b></div>
+  </div>
+  <div class="document-actions">
+    <a class="primary-button" href="{% url 'documents:secure_download' document.id %}"><span class="material-symbols-outlined">download</span>Download securely</a>
+    {% if document_kind == "text" %}
+      <a class="ghost-button" href="{% url 'documents:edit_text_document' document.id %}"><span class="material-symbols-outlined">edit_note</span>Edit text</a>
+    {% elif document_kind == "office" %}
+      <a class="ghost-button" href="{% url 'documents:onlyoffice_editor' document.id %}"><span class="material-symbols-outlined">edit_document</span>Edit in ONLYOFFICE</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="glass-card document-viewer">
+  <div class="viewer-heading">
+    <div>
+      <p class="eyebrow">Secure Preview</p>
+      <h2>{{ document.file.name|cut:"documents/" }}</h2>
+    </div>
+    <span class="badge info">{{ document_kind|title }}</span>
+  </div>
+
+  {% if document_kind == "pdf" %}
+    <iframe class="secure-frame" src="{% url 'documents:secure_inline' document.id %}" title="{{ document.title }}"></iframe>
+  {% elif document_kind == "image" %}
+    <img class="secure-image-preview" src="{% url 'documents:secure_inline' document.id %}" alt="{{ document.title }}">
+  {% elif document_kind == "video" %}
+    <video class="secure-media-preview" src="{% url 'documents:secure_inline' document.id %}" controls></video>
+  {% elif document_kind == "audio" %}
+    <audio class="secure-audio-preview" src="{% url 'documents:secure_inline' document.id %}" controls></audio>
+  {% elif document_kind == "text" %}
+    <iframe class="secure-frame text-frame" src="{% url 'documents:secure_inline' document.id %}" title="{{ document.title }}"></iframe>
+  {% elif document_kind == "office" %}
+    <div class="office-preview-card">
+      <span class="material-symbols-outlined">edit_document</span>
+      <h3>Office document detected</h3>
+      <p>Open this file in ONLYOFFICE to view and edit Word, Excel, or PowerPoint documents securely.</p>
+      <a class="primary-button" href="{% url 'documents:onlyoffice_editor' document.id %}"><span class="material-symbols-outlined">open_in_new</span>Open editor</a>
+    </div>
+  {% else %}
+    <div class="office-preview-card">
+      <span class="material-symbols-outlined">file_download</span>
+      <h3>Preview unavailable</h3>
+      <p>This file type cannot be previewed in the browser yet. You can still download it securely.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="glass-card document-versions">
+  <div class="viewer-heading">
+    <div>
+      <p class="eyebrow">Version History</p>
+      <h2>Recent saves</h2>
+    </div>
+  </div>
+  {% for version in versions %}
+    <div class="version-row">
+      <span class="material-symbols-outlined">history</span>
+      <div>
+        <b>{{ version.created_at|date:"M d, Y H:i" }}</b>
+        <small>{{ version.comment|default:"Document version saved" }}</small>
+      </div>
+      <em>{% if version.edited_by_employee %}{{ version.edited_by_employee.full_name }}{% elif version.edited_by_admin %}{{ version.edited_by_admin.username }}{% else %}System editor{% endif %}</em>
+    </div>
+  {% empty %}
+    <p class="muted">No saved versions yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

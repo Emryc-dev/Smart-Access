@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Administrator Login{% endblock %}
+{% block body %}
+<main class="auth-screen mesh-bg">
+  <header class="scan-header auth-header">
+    <strong><span class="material-symbols-outlined">verified_user</span>Smart Access</strong>
+    <div class="scan-header-status"><span>Admin Console</span><small>Secure Access</small><span class="material-symbols-outlined">security</span></div>
+    <a href="{% url 'face_auth:login' %}">Employee Scan</a>
+  </header>
+  <section class="login-card glass-card">
+    <div class="auth-icon"><span class="material-symbols-outlined">admin_panel_settings</span></div>
+    <p class="eyebrow">Administrator Console</p>
+    <h1>Secure command access</h1>
+    <p class="muted">Sign in to manage employees, departments, documents, facial enrollment, access requests, and audit logs.</p>
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+      {% if form.errors %}
+        <div class="form-alert error">
+          <strong>Connexion echouee</strong>
+          <span>Identifiants incorrects ou compte administrateur inactif.</span>
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+      <label>Username {{ form.username }}</label>
+      {{ form.username.errors }}
+      <label>Password {{ form.password }}</label>
+      {{ form.password.errors }}
+      <button class="primary-button full"><span class="material-symbols-outlined">login</span>Login</button>
+      <a href="{% url 'face_auth:login' %}" class="text-link">Back to employee facial login</a>
+    </form>
+  </section>
+</main>
+{% endblock %}

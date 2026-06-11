@@ -1,0 +1,21 @@
+{% extends "employee/base_employee.html" %}
+{% block content %}
+<section class="document-detail glass-card">
+  <p class="eyebrow">ONLYOFFICE Editor</p>
+  <h1>{{ document.title }}</h1>
+  <p class="muted">Changes are saved back through Smart Access and recorded in the document version history.</p>
+</section>
+
+<section class="glass-card onlyoffice-shell">
+  <div id="onlyoffice-editor"></div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ document_server_url }}/web-apps/apps/api/documents/api.js"></script>
+{{ config|json_script:"onlyoffice-config" }}
+<script>
+  const config = JSON.parse(document.getElementById("onlyoffice-config").textContent);
+  new DocsAPI.DocEditor("onlyoffice-editor", config);
+</script>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "employee/base_employee.html" %}
+{% block content %}
+<section class="access-denied glass-card">
+  <span class="material-symbols-outlined">gpp_maybe</span>
+  <p class="eyebrow">Access Restricted</p>
+  <h1>Authorization denied</h1>
+  <p class="muted">This document belongs to {{ document.department }}. Submit an exceptional access request for administrator review.</p>
+  <a class="primary-button" href="{% url 'access_requests:employee_request' document.id %}"><span class="material-symbols-outlined">lock_open</span>Request Access</a>
+</section>
+{% endblock %}

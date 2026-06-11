@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#38debb",
+                    "tertiary-fixed-dim": "#b6c6ed",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-secondary-fixed": "#001b3e",
+                    "surface-dim": "#00132f",
+                    "on-surface-variant": "#bacac3",
+                    "on-secondary-container": "#ebf0ff",
+                    "tertiary-container": "#d8e2ff",
+                    "on-surface": "#d7e3ff",
+                    "surface-container-highest": "#233554",
+                    "primary-fixed": "#5ffbd6",
+                    "on-primary-container": "#00725e",
+                    "outline-variant": "#3c4a45",
+                    "primary-container": "#5ffbd6",
+                    "secondary": "#a9c7ff",
+                    "on-secondary": "#003064",
+                    "secondary-fixed-dim": "#a9c7ff",
+                    "secondary-container": "#026bd2",
+                    "surface": "#00132f",
+                    "on-secondary-fixed-variant": "#00468c",
+                    "surface-container-low": "#061b39",
+                    "on-tertiary-fixed": "#091b39",
+                    "tertiary": "#ffffff",
+                    "primary": "#ffffff",
+                    "on-tertiary-container": "#556486",
+                    "on-primary-fixed-variant": "#005142",
+                    "inverse-primary": "#006b58",
+                    "on-primary": "#00382d",
+                    "surface-variant": "#233554",
+                    "background": "#00132f",
+                    "error-container": "#93000a",
+                    "surface-tint": "#38debb",
+                    "surface-container-lowest": "#000e26",
+                    "outline": "#85948e",
+                    "surface-container": "#0b1f3d",
+                    "surface-container-high": "#172a48",
+                    "inverse-on-surface": "#1e304f",
+                    "inverse-surface": "#d7e3ff",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#d6e3ff",
+                    "on-tertiary": "#20304f",
+                    "on-error": "#690005",
+                    "on-background": "#d7e3ff",
+                    "on-tertiary-fixed-variant": "#374767",
+                    "on-primary-fixed": "#002019",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#273958"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "64px",
+                    "margin": "32px",
+                    "xs": "8px",
+                    "sm": "16px",
+                    "lg": "40px",
+                    "gutter": "24px",
+                    "md": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "code-data": ["Space Grotesk"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-main": ["Inter"],
+                    "label-caps": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "code-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9) 0%, rgba(17, 34, 64, 0.6) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid #233554;
+        }
+        .scanning-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .scanning-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #38debb, transparent);
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-main selection:bg-primary-fixed-dim/30">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-slate-800 bg-slate-900/90 backdrop-blur-2xl shadow-2xl shadow-black/40 flex flex-col h-full py-6 z-[60]">
+<div class="px-6 mb-8">
+<span class="text-lg font-black bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">FaceAccess</span>
+<p class="text-[10px] text-slate-500 font-label-caps tracking-[0.2em] mt-1">ENTERPRISE SECURITY</p>
+</div>
+<nav class="flex-grow">
+<ul class="space-y-1">
+<li>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 hover:text-cyan-300 transition-all duration-300 flex items-center gap-3 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 py-3 px-6 flex items-center gap-3 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Employees</span>
+</a>
+</li>
+<li>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 hover:text-cyan-300 transition-all duration-300 flex items-center gap-3 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span>Departments</span>
+</a>
+</li>
+<li>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 hover:text-cyan-300 transition-all duration-300 flex items-center gap-3 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Documents</span>
+</a>
+</li>
+<li>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 hover:text-cyan-300 transition-all duration-300 flex items-center gap-3 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">lock_open</span>
+<span>Access Requests</span>
+</a>
+</li>
+<li>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 hover:text-cyan-300 transition-all duration-300 flex items-center gap-3 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Access Logs</span>
+</a>
+</li>
+<li>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 hover:text-cyan-300 transition-all duration-300 flex items-center gap-3 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-6 pt-6 border-t border-slate-800">
+<a class="text-slate-400 py-3 flex items-center gap-3 hover:text-error transition-colors font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50 shadow-xl shadow-slate-950/50 flex justify-between items-center px-8 z-50">
+<div class="flex items-center gap-6">
+<h1 class="text-xl font-bold tracking-tighter text-cyan-400">Employee management screen</h1>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">search</span>
+<input class="bg-slate-900 border border-slate-800 rounded-lg pl-10 pr-4 py-1.5 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 w-64 transition-all duration-200" placeholder="Quick search employees..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:bg-slate-800/50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-cyan-400 rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">System Admin</p>
+<p class="text-[10px] text-slate-500 font-label-caps">FACIAL ACCESS UNIT</p>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border border-cyan-400/30 object-cover" data-alt="Close up professional portrait of a senior system administrator in a high-tech cybersecurity environment. The lighting is dramatic and moody with cyan and deep blue highlights on his face. He is wearing a dark, technical fabric uniform. The background is a blurred high-end data center with glowing server racks, maintaining a sophisticated enterprise dark-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFcuzy6-kfOjToKphQUdL85-HBQzM0ehaZoqCv0FnTrEPOnCu7_vtZtIr2k1migmxePxrn69aU_5Wjpt_jsSCu5Yn7-kxU1NDOCwnFlcQKiTJhqF1eIVndiyhol7vvvFUiZqmhyom5J5lEKpFZMLGobQmA1EDUG_Ss8a445hyfaLMwm2ZJw3_0_Tq2sdEPf2IMa8aMCRR6t7G_X28iFUTaEUjTG-rlvEXyMZdnVcerF2qPCRX8ty3-0ls1CTn3NOKqCu9mD5LzvW1V"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-16 p-8 flex-grow">
+<!-- Action Controls Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+<div class="flex items-center gap-3">
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-label-caps text-slate-500 px-1 uppercase tracking-widest">Department</label>
+<select class="bg-surface-container-low border border-slate-800 rounded-lg px-4 py-2 text-sm text-on-surface focus:border-cyan-400 focus:ring-0 appearance-none min-w-[200px]">
+<option>All Departments</option>
+<option>Security Operations</option>
+<option>Cyber Intelligence</option>
+<option>Engineering</option>
+<option>Human Resources</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-label-caps text-slate-500 px-1 uppercase tracking-widest">Status</label>
+<select class="bg-surface-container-low border border-slate-800 rounded-lg px-4 py-2 text-sm text-on-surface focus:border-cyan-400 focus:ring-0 appearance-none min-w-[150px]">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Inactive</option>
+<option>Blocked</option>
+</select>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-cyan-500 text-slate-950 px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-cyan-400 transition-all active:scale-95 shadow-lg shadow-cyan-500/20">
+<span class="material-symbols-outlined" data-weight="fill">add</span>
+                    + Add Employee
+                </button>
+</div>
+<!-- Data Table Container -->
+<div class="glass-card rounded-xl overflow-hidden shadow-2xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-800 bg-slate-950/40">
+<th class="px-6 py-4 font-label-caps text-[11px] text-slate-400 tracking-widest">EMPLOYEE</th>
+<th class="px-6 py-4 font-label-caps text-[11px] text-slate-400 tracking-widest">MATRICULE</th>
+<th class="px-6 py-4 font-label-caps text-[11px] text-slate-400 tracking-widest">DEPARTMENT</th>
+<th class="px-6 py-4 font-label-caps text-[11px] text-slate-400 tracking-widest">POSITION</th>
+<th class="px-6 py-4 font-label-caps text-[11px] text-slate-400 tracking-widest">STATUS</th>
+<th class="px-6 py-4 font-label-caps text-[11px] text-slate-400 tracking-widest">LAST LOGIN</th>
+<th class="px-6 py-4 font-label-caps text-[11px] text-slate-400 tracking-widest text-right">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-800/50">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 scanning-effect rounded-full border border-cyan-400/20">
+<img alt="Employee Avatar" class="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500" data-alt="Professional close-up portrait of a male tech employee in a dark security environment. Soft blue and purple rim lighting highlights his features. The image is crisp with a tech-focused, high-contrast dark aesthetic suitable for a biometric security profile. Background is subtly out-of-focus digital screens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzdN-whwv1nsgGRZ49iWuYHIcAG6Xw-4LHxYFKDkgO5ojqb_qly2XtQdcm2c3ewUmSOhcvgnec5mYpF71SHu0B_T3HagNME0ZvyQLHyahOhSslr6qUHlk_sIr_KKOV4h1Sy9m-oObLCdv2Q6FYU9qcRLf227fTfast20BTHt1Eo4fkQE5G5e5-5hQ1EezrQchbFQaY8QEluaiR-rl_-HxHJ0bPKd04Bg9OGSR8n4aeylTX-9P8T5xFNiSZOYR025-B9zSLJgPkQ_RL"/>
+<div class="scanning-line"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Adrian Thorne</p>
+<p class="text-[10px] text-slate-500 font-code-data">a.thorne@enterprise.sec</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-code-data text-cyan-400 text-sm">#FA-8829-X</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-300">Cyber Intelligence</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-300">Senior Analyst</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 uppercase tracking-wider">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-400">14 Oct 2023</p>
+<p class="text-[10px] text-slate-500 font-code-data">09:42 AM</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 text-slate-500 hover:text-cyan-400 transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 text-slate-500 hover:text-cyan-400 transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 text-slate-500 hover:text-amber-400 transition-colors"><span class="material-symbols-outlined text-lg">lock</span></button>
+<button class="p-1.5 text-slate-500 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 scanning-effect rounded-full border border-slate-700/50">
+<img alt="Employee Avatar" class="w-full h-full object-cover rounded-full grayscale opacity-60" data-alt="Professional studio portrait of a woman in business attire, looking confident. The lighting is sophisticated with dark navy shadows and subtle white highlights. The image quality is high-resolution, evoking a feeling of corporate professionalism within a secure, high-tech dark-themed dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmsgKxeF_pbsPTnfRUS1Ak7zmeTlSBAs8tVOGMGj9GBGnb4gvWivlUxq4jknqmMt4zYfyR8AkE9B4SAIpHIFDWqT5YAEiJBnQ6c_P8x8xqfuibKI1Kf6ItAnCkUIqbQkegi0jAjIH8IivKz54i9tQt2LdcwwndLdKSw39DyWoYpfSj5ZFies7R8NkN-0W34MO5Q-PfRSrbaPhvSrSMQp7rhWdi97hbh2Hywltt8ok7WQKIM5mDm7tFjIqZBV9hyY_SmUq6kaAIlLKl"/>
+<div class="scanning-line" style="animation-delay: 1.5s;"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-400">Elena Rodriguez</p>
+<p class="text-[10px] text-slate-600 font-code-data">e.rod@enterprise.sec</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-code-data text-slate-500 text-sm">#FA-7712-B</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-500">Engineering</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-500">Security Architect</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-500 border border-slate-700 uppercase tracking-wider">
+                                        Inactive
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-500">02 Sep 2023</p>
+<p class="text-[10px] text-slate-600 font-code-data">11:15 PM</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 text-slate-500 hover:text-cyan-400 transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 text-slate-500 hover:text-cyan-400 transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 text-slate-500 hover:text-amber-400 transition-colors"><span class="material-symbols-outlined text-lg">lock</span></button>
+<button class="p-1.5 text-slate-500 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 scanning-effect rounded-full border border-error/20">
+<img alt="Employee Avatar" class="w-full h-full object-cover rounded-full grayscale opacity-40" data-alt="Professional corporate headshot of a male executive in a sleek dark environment. The lighting features sharp blue accents and deep contrast. The setting suggests a high-security clearance profile. The style is modern, technical, and serious, fitting the 'FaceAccess' enterprise biometric aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIPA28vcfucfNowPXZsga6iXnX5ifyoW2L-ouqNiGKfjcw5dvJqZHfXNONUt6LvnBqm_zYMs1w-m6XGpQ-e_O4DLKcdT7DYKFTzp-6fSSuMOu27s6r67YkPTcdpoLatmMRLIapq0HRIdpgYbHNcK0uJW1uM0JzeFJbj-tTNt1E5LIsF3neEG7ZVrJoN2vBs9VeRxzKIuv8DRscgJ1vD4OiHV8xSf_IP16kXwVAE6Gtbg9p3gqbx0XQDX4xd2sJpo2hd-qg1kF1fVF-"/>
+<div class="scanning-line" style="background: linear-gradient(90deg, transparent, #ffb4ab, transparent);"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface opacity-50">Marcus Chen</p>
+<p class="text-[10px] text-slate-600 font-code-data">m.chen@enterprise.sec</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-code-data text-slate-500 text-sm">#FA-3341-Y</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-500">Security Operations</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-500">Field Operative</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-error/10 text-error border border-error/20 uppercase tracking-wider">
+                                        Blocked
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-500">---</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 text-slate-500 hover:text-cyan-400 transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 text-slate-500 hover:text-cyan-400 transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 text-cyan-400 hover:text-cyan-300 transition-colors"><span class="material-symbols-outlined text-lg">lock_open</span></button>
+<button class="p-1.5 text-slate-500 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="px-6 py-4 bg-slate-950/40 border-t border-slate-800 flex items-center justify-between">
+<p class="text-xs text-slate-500 font-inter">Showing <span class="text-slate-300">3</span> of <span class="text-slate-300">124</span> employees</p>
+<div class="flex items-center gap-2">
+<button class="p-1 text-slate-500 hover:text-cyan-400 transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded text-xs font-bold bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">1</button>
+<button class="w-8 h-8 rounded text-xs font-bold text-slate-500 hover:bg-slate-800 transition-colors">2</button>
+<button class="w-8 h-8 rounded text-xs font-bold text-slate-500 hover:bg-slate-800 transition-colors">3</button>
+<span class="text-slate-700 mx-1">...</span>
+<button class="w-8 h-8 rounded text-xs font-bold text-slate-500 hover:bg-slate-800 transition-colors">12</button>
+</div>
+<button class="p-1 text-slate-500 hover:text-cyan-400 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mt-8">
+<div class="glass-card p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-5xl">group</span>
+</div>
+<p class="text-[10px] font-label-caps text-slate-500 uppercase tracking-widest mb-1">Total Workforce</p>
+<h3 class="text-3xl font-display-lg text-on-surface">1,248</h3>
+<p class="text-[10px] text-cyan-400 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12% from last month
+                    </p>
+</div>
+<div class="glass-card p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-5xl">verified_user</span>
+</div>
+<p class="text-[10px] font-label-caps text-slate-500 uppercase tracking-widest mb-1">Active Now</p>
+<h3 class="text-3xl font-display-lg text-on-surface">842</h3>
+<p class="text-[10px] text-slate-500 mt-2">67% Presence Rate</p>
+</div>
+<div class="glass-card p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-5xl">security_update_warning</span>
+</div>
+<p class="text-[10px] font-label-caps text-slate-500 uppercase tracking-widest mb-1">Blocked Profiles</p>
+<h3 class="text-3xl font-display-lg text-error">14</h3>
+<p class="text-[10px] text-error mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">error</span> Requires immediate review
+                    </p>
+</div>
+<div class="glass-card p-6 rounded-xl relative overflow-hidden group border-cyan-400/20">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-5xl text-cyan-400">face</span>
+</div>
+<p class="text-[10px] font-label-caps text-slate-500 uppercase tracking-widest mb-1">Onboarding</p>
+<h3 class="text-3xl font-display-lg text-cyan-400">28</h3>
+<p class="text-[10px] text-slate-500 mt-2">Awaiting facial scans</p>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,11 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title">
+  <div><p class="eyebrow">Department Control</p><h1>{% if department %}Edit department{% else %}Add department{% endif %}</h1></div>
+</div>
+<form method="post" class="form-panel glass-card">
+  {% csrf_token %}
+  <div class="form-grid">{% for field in form %}<label>{{ field.label }} {{ field }} {{ field.errors }}</label>{% endfor %}</div>
+  <div class="form-actions"><button class="primary-button"><span class="material-symbols-outlined">save</span>Save department</button><a class="ghost-button" href="{% url 'departments:list' %}">Cancel</a></div>
+</form>
+{% endblock %}

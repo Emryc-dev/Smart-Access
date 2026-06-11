@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#38debb",
+                      "tertiary-fixed-dim": "#b6c6ed",
+                      "tertiary-fixed": "#d8e2ff",
+                      "on-secondary-fixed": "#001b3e",
+                      "surface-dim": "#00132f",
+                      "on-surface-variant": "#bacac3",
+                      "on-secondary-container": "#ebf0ff",
+                      "tertiary-container": "#d8e2ff",
+                      "on-surface": "#d7e3ff",
+                      "surface-container-highest": "#233554",
+                      "primary-fixed": "#5ffbd6",
+                      "on-primary-container": "#00725e",
+                      "outline-variant": "#3c4a45",
+                      "primary-container": "#5ffbd6",
+                      "secondary": "#a9c7ff",
+                      "on-secondary": "#003064",
+                      "secondary-fixed-dim": "#a9c7ff",
+                      "secondary-container": "#026bd2",
+                      "surface": "#00132f",
+                      "on-secondary-fixed-variant": "#00468c",
+                      "surface-container-low": "#061b39",
+                      "on-tertiary-fixed": "#091b39",
+                      "tertiary": "#ffffff",
+                      "primary": "#ffffff",
+                      "on-tertiary-container": "#556486",
+                      "on-primary-fixed-variant": "#005142",
+                      "inverse-primary": "#006b58",
+                      "on-primary": "#00382d",
+                      "surface-variant": "#233554",
+                      "background": "#00132f",
+                      "error-container": "#93000a",
+                      "surface-tint": "#38debb",
+                      "surface-container-lowest": "#000e26",
+                      "outline": "#85948e",
+                      "surface-container": "#0b1f3d",
+                      "surface-container-high": "#172a48",
+                      "inverse-on-surface": "#1e304f",
+                      "inverse-surface": "#d7e3ff",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#d6e3ff",
+                      "on-tertiary": "#20304f",
+                      "on-error": "#690005",
+                      "on-background": "#d7e3ff",
+                      "on-tertiary-fixed-variant": "#374767",
+                      "on-primary-fixed": "#002019",
+                      "error": "#ffb4ab",
+                      "surface-bright": "#273958"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "64px",
+                      "margin": "32px",
+                      "xs": "8px",
+                      "sm": "16px",
+                      "lg": "40px",
+                      "gutter": "24px",
+                      "md": "24px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "code-data": ["Space Grotesk"],
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-main": ["Inter"],
+                      "label-caps": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "code-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9) 0%, rgba(17, 34, 64, 0.6) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid #233554;
+        }
+        .scanning-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .scanning-effect::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #38debb, transparent);
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-main selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<aside class="fixed left-0 top-0 h-screen w-64 border-r bg-slate-900/90 dark:bg-slate-900/90 backdrop-blur-2xl border-slate-800 dark:border-slate-800 shadow-2xl shadow-black/40 flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="text-lg font-black bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent font-headline-md">FaceAccess</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-label-caps">Enterprise Security</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="group">group</span>
+<span class="font-inter text-sm font-medium">Employees</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="domain">domain</span>
+<span class="font-inter text-sm font-medium">Departments</span>
+</a>
+<!-- Active Tab: Documents -->
+<a class="bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 py-3 px-6 flex items-center gap-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="description">description</span>
+<span class="font-inter text-sm font-medium">Documents</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="lock_open">lock_open</span>
+<span class="font-inter text-sm font-medium">Access Requests</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="assignment">assignment</span>
+<span class="font-inter text-sm font-medium">Access Logs</span>
+</a>
+<a class="text-slate-400 py-3 px-6 hover:bg-slate-800/30 flex items-center gap-3 transition-all duration-300 hover:text-cyan-300 group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span class="font-inter text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6">
+<div class="glass-card p-4 rounded-xl mb-4 flex items-center gap-3 border border-slate-700/50">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-slate-800 relative scanning-effect">
+<img class="w-full h-full object-cover grayscale brightness-125" data-alt="A sharp, professional headshot of a male system administrator in his late 30s, wearing a modern charcoal suit. The image has a cool blue tonal filter with subtle digital scanning lines overlaid. The background is a blurred high-tech server room with faint blue LED indicators, maintaining a secure and authoritative enterprise aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCToq-Cc5pJ43zWkEr_pWFtDQ4f7u3WTon1RdFejHxUC1TKuS4AFuNxDrD4YDDL0gUKLjwfhB_eWOeQVBh0RDEMAkgIlZgbnX1C_vBS7-npoYBg6Pth3SBSFum0pTvO2zFKnWgcPBw2BWVjShYR-GuCwGlO-ZVcJ9v9LcDsIg2BBXHnBccncrgjkRLY-al1Dw9m-yJU5iEB9WoidrekAlvzyYmB2WjFI2VtNfWdUZ4b6kTDYFDeOgBCoFGRlQ1iv2977TrP2AzNBAXB"/>
+</div>
+<div>
+<p class="text-xs font-bold text-white">System Admin</p>
+<p class="text-[10px] text-cyan-400 uppercase tracking-tighter">Level 5 Clearance</p>
+</div>
+</div>
+<a class="text-slate-400 py-2 hover:text-error flex items-center gap-3 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+<span class="font-inter text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<header class="fixed top-0 left-64 right-0 h-16 flex justify-between items-center px-8 z-40 bg-slate-950/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50 shadow-xl shadow-slate-950/50">
+<div class="flex items-center gap-6 flex-1">
+<h2 class="text-cyan-400 font-bold font-inter tracking-wide text-sm">Document management screen</h2>
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-lg" data-icon="search">search</span>
+<input class="w-full bg-slate-900 border border-slate-800 rounded-lg py-1.5 pl-10 pr-4 text-sm text-on-surface focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Search secure archives..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:bg-slate-800/50 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-800"></div>
+<p class="text-xs font-code-data text-slate-400">SESSION: <span class="text-cyan-400">SEC-992-X</span></p>
+</div>
+</header>
+<main class="ml-64 pt-24 px-margin pb-12 min-h-screen">
+<div class="flex flex-col gap-8">
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div>
+<h1 class="font-headline-md text-display-lg text-white mb-2">Secure Repositories</h1>
+<p class="text-on-surface-variant max-w-xl">Centralized document management for biometric profiles, access protocols, and enterprise security documentation.</p>
+</div>
+<button class="bg-primary-fixed-dim text-on-primary px-6 py-3 rounded-lg font-headline-md text-sm flex items-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary-fixed-dim/20">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                    Upload Document
+                </button>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Filters Panel -->
+<div class="md:col-span-3 space-y-6">
+<div class="glass-card rounded-xl p-6">
+<h3 class="text-label-caps text-cyan-400 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            FILTER ARCHIVES
+                        </h3>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Department</label>
+<select class="w-full bg-slate-950 border border-slate-800 rounded-lg py-2 px-3 text-sm text-slate-300 focus:border-cyan-400 transition-colors">
+<option>All Departments</option>
+<option>Cyber Security</option>
+<option>Hardware Ops</option>
+<option>Human Resources</option>
+<option>Legal &amp; Compliance</option>
+<option>Research &amp; Dev</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Confidentiality</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-700 bg-slate-900 text-cyan-400 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="text-sm text-slate-400 group-hover:text-white transition-colors">Public</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-700 bg-slate-900 text-cyan-400 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="text-sm text-slate-400 group-hover:text-white transition-colors">Internal</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-700 bg-slate-900 text-cyan-400 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="text-sm text-slate-400 group-hover:text-white transition-colors">Confidential</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-700 bg-slate-900 text-cyan-400 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="text-sm text-slate-400 group-hover:text-white transition-colors">Highly Confidential</span>
+</label>
+</div>
+</div>
+<button class="w-full border border-cyan-400/30 text-cyan-400 py-2 rounded-lg text-sm font-medium hover:bg-cyan-400/5 transition-colors mt-4">
+                                Reset Filters
+                            </button>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 border-l-2 border-l-error">
+<h3 class="text-label-caps text-error mb-2">SECURITY ALERT</h3>
+<p class="text-xs text-slate-400">3 Highly Confidential documents are pending review for expiration.</p>
+</div>
+</div>
+<!-- Data Table -->
+<div class="md:col-span-9">
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-900/50 border-b border-slate-800">
+<th class="px-6 py-4 text-label-caps text-slate-400 font-bold">Document Title</th>
+<th class="px-6 py-4 text-label-caps text-slate-400 font-bold">Department</th>
+<th class="px-6 py-4 text-label-caps text-slate-400 font-bold">Clearance</th>
+<th class="px-6 py-4 text-label-caps text-slate-400 font-bold">Owner</th>
+<th class="px-6 py-4 text-label-caps text-slate-400 font-bold">Date</th>
+<th class="px-6 py-4 text-label-caps text-slate-400 font-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-800/50">
+<!-- Row 1: Highly Confidential -->
+<tr class="hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-white font-medium text-sm">Biometric_Kernel_v4.2.pdf</span>
+<span class="text-[11px] text-slate-500">Core facial recognition algorithm source.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-300 bg-slate-800 px-2 py-1 rounded">Research &amp; Dev</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded border border-error bg-error/10 text-error uppercase tracking-wider">Highly Confidential</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-400">Dr. Sarah Chen</td>
+<td class="px-6 py-4 text-xs text-slate-400 font-code-data">2023-10-24</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-slate-700 rounded text-cyan-400"><span class="material-symbols-outlined text-lg" data-icon="download">download</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-slate-400"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-error"><span class="material-symbols-outlined text-lg" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Confidential -->
+<tr class="hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-white font-medium text-sm">Security_Protocol_A12.docx</span>
+<span class="text-[11px] text-slate-500">Standard operating procedures for HQ.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-300 bg-slate-800 px-2 py-1 rounded">Cyber Security</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded border border-orange-500 bg-orange-500/10 text-orange-500 uppercase tracking-wider">Confidential</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-400">Marcus Thorne</td>
+<td class="px-6 py-4 text-xs text-slate-400 font-code-data">2023-11-02</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-slate-700 rounded text-cyan-400"><span class="material-symbols-outlined text-lg" data-icon="download">download</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-slate-400"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-error"><span class="material-symbols-outlined text-lg" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Internal -->
+<tr class="hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-white font-medium text-sm">Employee_Handbook_2024.pdf</span>
+<span class="text-[11px] text-slate-500">Global HR guidelines and benefits.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-300 bg-slate-800 px-2 py-1 rounded">Human Resources</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-400 bg-cyan-400/10 text-cyan-400 uppercase tracking-wider">Internal</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-400">Elena Rodriguez</td>
+<td class="px-6 py-4 text-xs text-slate-400 font-code-data">2023-12-15</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-slate-700 rounded text-cyan-400"><span class="material-symbols-outlined text-lg" data-icon="download">download</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-slate-400"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-error"><span class="material-symbols-outlined text-lg" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Public -->
+<tr class="hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-white font-medium text-sm">Public_Relations_Press_Kit.zip</span>
+<span class="text-[11px] text-slate-500">Approved media assets and statements.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-300 bg-slate-800 px-2 py-1 rounded">Legal &amp; Compliance</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded border border-slate-500 bg-slate-500/10 text-slate-500 uppercase tracking-wider">Public</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-400">Public Affairs Dept</td>
+<td class="px-6 py-4 text-xs text-slate-400 font-code-data">2024-01-08</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-slate-700 rounded text-cyan-400"><span class="material-symbols-outlined text-lg" data-icon="download">download</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-slate-400"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-error"><span class="material-symbols-outlined text-lg" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Highly Confidential -->
+<tr class="hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-white font-medium text-sm">Project_Neon_Budget.xlsx</span>
+<span class="text-[11px] text-slate-500">Financial projections for next-gen hardware.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-300 bg-slate-800 px-2 py-1 rounded">Hardware Ops</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded border border-error bg-error/10 text-error uppercase tracking-wider">Highly Confidential</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-400">Admin_Terminal_01</td>
+<td class="px-6 py-4 text-xs text-slate-400 font-code-data">2024-01-12</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-slate-700 rounded text-cyan-400"><span class="material-symbols-outlined text-lg" data-icon="download">download</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-slate-400"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:bg-slate-700 rounded text-error"><span class="material-symbols-outlined text-lg" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-slate-800 flex justify-between items-center bg-slate-900/30">
+<p class="text-xs text-slate-500">Showing 1-5 of 124 documents</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-xs border border-slate-800 rounded hover:bg-slate-800 text-slate-400 transition-colors">Previous</button>
+<button class="px-3 py-1 text-xs border border-cyan-400/50 bg-cyan-400/10 rounded text-cyan-400 font-bold">1</button>
+<button class="px-3 py-1 text-xs border border-slate-800 rounded hover:bg-slate-800 text-slate-400 transition-colors">2</button>
+<button class="px-3 py-1 text-xs border border-slate-800 rounded hover:bg-slate-800 text-slate-400 transition-colors">3</button>
+<button class="px-3 py-1 text-xs border border-slate-800 rounded hover:bg-slate-800 text-slate-400 transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="ml-64 border-t border-slate-800/50 py-8 px-margin">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-6">
+<span class="text-[10px] text-slate-600 font-code-data">AES-256 ENCRYPTED ARCHIVE</span>
+<span class="text-[10px] text-slate-600 font-code-data">Uptime: 99.999%</span>
+</div>
+<p class="text-[10px] text-slate-600 uppercase tracking-widest font-label-caps">© 2024 FaceAccess Enterprise Security Systems. All Rights Reserved.</p>
+</div>
+</footer>
+</body></html>

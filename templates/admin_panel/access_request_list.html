@@ -1,0 +1,31 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title">
+  <div><p class="eyebrow">Exception Workflow</p><h1>Access requests</h1><p class="muted">Review cross-department document access requests with full auditability.</p></div>
+</div>
+<form class="filters glass-card" method="get">
+  <div class="filter-field"><span class="material-symbols-outlined">search</span><input name="q" placeholder="Search employee, document, reason" value="{{ request.GET.q }}"></div>
+  <select name="status"><option value="">All statuses</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <button class="ghost-button"><span class="material-symbols-outlined">tune</span>Filter</button>
+  <a class="ghost-button" href="{% url 'access_requests:list' %}"><span class="material-symbols-outlined">restart_alt</span>Reset</a>
+</form>
+<div class="glass-card panel table-wrap">
+  <table>
+    <thead><tr><th>Employee</th><th>Document</th><th>Reason</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for item in requests %}
+      <tr>
+        <td><b>{{ item.employee }}</b><small>{{ item.employee.department }}</small></td>
+        <td>{{ item.document }}<small>{{ item.document.department }}</small></td>
+        <td>{{ item.reason|truncatechars:90 }}</td>
+        <td><span class="badge {{ item.status }}">{{ item.get_status_display }}</span></td>
+        <td>{{ item.created_at|date:"M d H:i" }}</td>
+        <td class="actions">{% if item.status == 'pending' %}<a href="{% url 'access_requests:approve' item.id %}"><span class="material-symbols-outlined">check_circle</span>Approve</a><a href="{% url 'access_requests:reject' item.id %}"><span class="material-symbols-outlined">cancel</span>Reject</a>{% else %}<span class="reviewed-chip">Reviewed</span>{% endif %}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No requests found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

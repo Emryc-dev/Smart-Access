@@ -1,0 +1,54 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title">
+  <div>
+    <p class="eyebrow">Identity Registry</p>
+    <h1>Manage employees</h1>
+    <p class="muted">Enroll identities, manage access status, and monitor department assignment.</p>
+  </div>
+  <a class="primary-button" href="{% url 'employees:add' %}"><span class="material-symbols-outlined">person_add</span>Add employee</a>
+</div>
+
+<form class="filters glass-card" method="get">
+  <div class="filter-field"><span class="material-symbols-outlined">search</span><input name="q" placeholder="Search name or matricule" value="{{ request.GET.q }}"></div>
+  <select name="department">
+    <option value="">All departments</option>
+    {% for d in departments %}
+      <option value="{{ d.id }}" {% if request.GET.department == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="status">
+    <option value="">All statuses</option>
+    {% for value,label in status_choices %}
+      <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="ghost-button"><span class="material-symbols-outlined">tune</span>Filter</button>
+  <a class="ghost-button" href="{% url 'employees:list' %}"><span class="material-symbols-outlined">restart_alt</span>Reset</a>
+</form>
+
+<div class="glass-card panel table-wrap">
+  <table>
+    <thead><tr><th>Photo</th><th>Name</th><th>Matricule</th><th>Department</th><th>Position</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for employee in employees %}
+      <tr>
+        <td>{% if employee.photo %}<img class="thumb" src="{{ employee.photo.url }}" alt="{{ employee.full_name }}">{% else %}<span class="avatar-initial">{{ employee.first_name|first }}</span>{% endif %}</td>
+        <td><b>{{ employee.full_name }}</b><small>{{ employee.email }}</small></td>
+        <td><span class="code-chip">{{ employee.matricule }}</span></td>
+        <td>{{ employee.department }}</td>
+        <td>{{ employee.position }}</td>
+        <td><span class="badge {{ employee.status }}">{{ employee.get_status_display }}</span></td>
+        <td class="actions">
+          <a href="{% url 'employees:edit' employee.id %}"><span class="material-symbols-outlined">edit</span>Edit</a>
+          <a href="{% url 'employees:toggle_status' employee.id %}"><span class="material-symbols-outlined">block</span>{% if employee.status == 'blocked' %}Unblock{% else %}Block{% endif %}</a>
+          <a href="{% url 'employees:delete' employee.id %}"><span class="material-symbols-outlined">delete</span>Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7">No employees found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

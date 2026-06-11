@@ -1,0 +1,33 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block content %}
+<div class="page-title">
+  <div>
+    <p class="eyebrow">Organization</p>
+    <h1>Departments</h1>
+    <p class="muted">Structure document permissions around controlled business units.</p>
+  </div>
+  <a class="primary-button" href="{% url 'departments:add' %}"><span class="material-symbols-outlined">add_business</span>Add department</a>
+</div>
+<form class="filters glass-card" method="get">
+  <div class="filter-field"><span class="material-symbols-outlined">search</span><input name="q" placeholder="Search department, manager, description" value="{{ request.GET.q }}"></div>
+  <button class="ghost-button"><span class="material-symbols-outlined">manage_search</span>Search</button>
+  <a class="ghost-button" href="{% url 'departments:list' %}"><span class="material-symbols-outlined">restart_alt</span>Reset</a>
+</form>
+<div class="card-grid">
+  {% for department in departments %}
+  <article class="glass-card dept-card">
+    <div class="card-icon"><span class="material-symbols-outlined">domain</span></div>
+    <h2>{{ department.name }}</h2>
+    <p>{{ department.description|default:"No description provided." }}</p>
+    <div class="meta-row"><span>Manager</span><b>{{ department.manager_name|default:"Unassigned" }}</b></div>
+    <div class="meta-row"><span>Employees</span><b>{{ department.employees.count }}</b></div>
+    <div class="actions">
+      <a href="{% url 'departments:edit' department.id %}"><span class="material-symbols-outlined">edit</span>Edit</a>
+      <a href="{% url 'departments:delete' department.id %}"><span class="material-symbols-outlined">delete</span>Delete</a>
+    </div>
+  </article>
+  {% empty %}
+  <p class="muted">No departments yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
