@@ -9,7 +9,20 @@ load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-faceaccess-enterprise-secret")
 DEBUG = os.getenv("DEBUG", "True").lower() == "true"
-ALLOWED_HOSTS = [host.strip() for host in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")]
+
+
+def env_list(name, default=""):
+    return [value.strip() for value in os.getenv(name, default).split(",") if value.strip()]
+
+
+ALLOWED_HOSTS = list(dict.fromkeys(
+    env_list("ALLOWED_HOSTS", "127.0.0.1,localhost")
+    + [".ngrok-free.app", ".ngrok.app", ".ngrok-free.dev", ".ngrok.dev"]
+))
+CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(
+    env_list("CSRF_TRUSTED_ORIGINS")
+    + ["https://*.ngrok-free.app", "https://*.ngrok.app", "https://*.ngrok-free.dev", "https://*.ngrok.dev"]
+))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -36,6 +49,9 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
 
 ROOT_URLCONF = "faceaccess_enterprise.urls"
 

@@ -32,7 +32,7 @@
     <thead><tr><th>Photo</th><th>Name</th><th>Matricule</th><th>Department</th><th>Position</th><th>Status</th><th>Actions</th></tr></thead>
     <tbody>
       {% for employee in employees %}
-      <tr>
+      <tr class="clickable-row" data-href="{% url 'employees:detail' employee.id %}" tabindex="0" role="link" aria-label="Open {{ employee.full_name }} profile">
         <td>{% if employee.photo %}<img class="thumb" src="{{ employee.photo.url }}" alt="{{ employee.full_name }}">{% else %}<span class="avatar-initial">{{ employee.first_name|first }}</span>{% endif %}</td>
         <td><b>{{ employee.full_name }}</b><small>{{ employee.email }}</small></td>
         <td><span class="code-chip">{{ employee.matricule }}</span></td>

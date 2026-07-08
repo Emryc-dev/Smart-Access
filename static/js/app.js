@@ -115,6 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const savedLanguage = localStorage.getItem("smartAccessLanguage") || "en";
   const themeToggle = document.getElementById("theme-toggle");
   const languageSelector = document.getElementById("language-selector");
+  const clickableRows = document.querySelectorAll(".clickable-row[data-href]");
 
   applySmartAccessTheme(savedTheme);
   applySmartAccessLanguage(savedLanguage);
@@ -132,4 +133,26 @@ document.addEventListener("DOMContentLoaded", () => {
       applySmartAccessLanguage(languageSelector.value);
     });
   }
+
+  clickableRows.forEach((row) => {
+    const navigate = () => {
+      if (row.dataset.href) {
+        window.location.href = row.dataset.href;
+      }
+    };
+
+    row.addEventListener("click", (event) => {
+      if (event.target.closest("a, button, input, select, textarea, label")) {
+        return;
+      }
+      navigate();
+    });
+
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        navigate();
+      }
+    });
+  });
 });

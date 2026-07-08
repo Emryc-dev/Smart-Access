@@ -10,6 +10,7 @@ from django.db.models import Q
 from django.http import FileResponse, Http404, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.csrf import csrf_exempt
 
 from access_logs.models import AccessLog
@@ -128,6 +129,7 @@ def admin_document_detail(request, pk):
 
 
 @login_required
+@xframe_options_sameorigin
 def admin_secure_inline_view(request, pk):
     document = get_object_or_404(CompanyDocument, pk=pk)
     log_access(request, "admin_document_previewed", AccessLog.SUCCESS, document=document)
@@ -280,6 +282,7 @@ def employee_document_detail(request, pk):
 
 
 @employee_required
+@xframe_options_sameorigin
 def secure_inline_view(request, pk):
     document = get_object_or_404(CompanyDocument, pk=pk, is_active=True)
     if not has_document_access(request.employee, document):

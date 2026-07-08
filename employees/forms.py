@@ -13,7 +13,6 @@ class EmployeeForm(forms.ModelForm):
             "last_name",
             "email",
             "phone",
-            "matricule",
             "position",
             "department",
             "photo",

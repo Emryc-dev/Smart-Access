@@ -1,0 +1,264 @@
+{% extends "admin_panel/base_admin.html" %}
+{% block title %}Employee Detail{% endblock %}
+{% block content %}
+<style class="employee-detail-fix">
+.employee-detail-hero-grid{display:grid}.employee-detail-hero-grid{grid-template-columns:minmax(0,1.45fr) 360px;gap:28px;align-items:start}.employee-detail-meta-grid{display:grid}.employee-detail-portrait{width:100%;height:440px;object-fit:cover;display:block}.employee-detail-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.employee-detail-portrait-frame{min-height:440px;overflow:hidden;border-radius:26px}
+</style>
+
+<div class="page-title">
+  <div>
+    <p class="eyebrow">Employee Profile</p>
+    <h1>{{ employee.full_name }}</h1>
+    <p class="muted">Administrative overview of the employee identity, biometric enrollment, access behavior, and recent request history.</p>
+  </div>
+  <div class="dashboard-actions">
+    <a class="ghost-button" href="{% url 'employees:list' %}"><span class="material-symbols-outlined">arrow_back</span>Back to registry</a>
+    <a class="primary-button" href="{% url 'employees:edit' employee.id %}"><span class="material-symbols-outlined">edit</span>Edit employee</a>
+  </div>
+</div>
+
+<section class="employee-detail-hero-v2 glass-card">
+  <div class="employee-detail-hero-grid">
+    <div class="employee-detail-identity">
+      <div class="employee-detail-kicker">
+        <p class="eyebrow">Identity Record</p>
+        <span class="code-chip">{{ employee.matricule }}</span>
+      </div>
+
+      <div class="employee-detail-heading">
+        <h2>{{ employee.full_name }}</h2>
+        <p>{{ employee.position }} in {{ employee.department }}</p>
+      </div>
+
+      <div class="employee-detail-badges">
+        <span class="badge {{ employee.status }}">{{ employee.get_status_display }}</span>
+        {% if employee.face_data %}
+          <span class="reviewed-chip"><span class="material-symbols-outlined">face</span>Biometric enrolled</span>
+        {% else %}
+          <span class="badge denied">No face profile</span>
+        {% endif %}
+      </div>
+
+      <div class="employee-detail-meta-grid">
+        <div>
+          <span>Corporate email</span>
+          <b>{{ employee.email }}</b>
+        </div>
+        <div>
+          <span>Phone line</span>
+          <b>{{ employee.phone|default:"Not provided" }}</b>
+        </div>
+        <div>
+          <span>Department manager</span>
+          <b>{{ employee.department.manager_name|default:"Not assigned" }}</b>
+        </div>
+        <div>
+          <span>Created on</span>
+          <b>{{ employee.created_at|date:"M d, Y" }}</b>
+        </div>
+        <div>
+          <span>Last update</span>
+          <b>{{ employee.updated_at|date:"M d, Y" }}</b>
+        </div>
+        <div>
+          <span>Latest activity</span>
+          <b>{% if latest_activity %}{{ latest_activity.created_at|date:"M d, Y H:i" }}{% else %}No activity yet{% endif %}</b>
+        </div>
+      </div>
+    </div>
+
+    <aside class="employee-detail-portrait-panel">
+      <div class="employee-detail-portrait-frame">
+        {% if employee.photo %}
+          <img class="employee-detail-portrait" src="{{ employee.photo.url }}" alt="{{ employee.full_name }}">
+        {% else %}
+          <div class="employee-detail-portrait-fallback">
+            <span>{{ employee.first_name|first|upper }}{{ employee.last_name|first|upper }}</span>
+          </div>
+        {% endif %}
+        <div class="employee-detail-portrait-overlay">
+          <span class="badge {{ employee.status }}">{{ employee.get_status_display }}</span>
+          {% if employee.face_data %}
+            <span class="employee-detail-overlay-chip"><span class="material-symbols-outlined">verified_user</span>Face verified</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="employee-detail-security-mini">
+        <div>
+          <span>Last successful login</span>
+          <b>{% if latest_successful_login %}{{ latest_successful_login.created_at|date:"M d, Y H:i" }}{% else %}No verified login yet{% endif %}</b>
+        </div>
+        <div>
+          <span>Latest request</span>
+          <b>{% if latest_request %}{{ latest_request.get_status_display }} on {{ latest_request.created_at|date:"M d" }}{% else %}No request history{% endif %}</b>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="employee-detail-kpis-v2">
+  <div class="glass-card employee-detail-kpi-v2">
+    <span class="material-symbols-outlined">fact_check</span>
+    <small>Total logs</small>
+    <b>{{ total_logs }}</b>
+  </div>
+  <div class="glass-card employee-detail-kpi-v2">
+    <span class="material-symbols-outlined">login</span>
+    <small>Successful logins</small>
+    <b>{{ successful_logins }}</b>
+  </div>
+  <div class="glass-card employee-detail-kpi-v2 danger">
+    <span class="material-symbols-outlined">gpp_bad</span>
+    <small>Denied actions</small>
+    <b>{{ denied_actions }}</b>
+  </div>
+  <div class="glass-card employee-detail-kpi-v2">
+    <span class="material-symbols-outlined">schedule</span>
+    <small>Pending requests</small>
+    <b>{{ pending_requests }}</b>
+  </div>
+  <div class="glass-card employee-detail-kpi-v2">
+    <span class="material-symbols-outlined">task_alt</span>
+    <small>Approved requests</small>
+    <b>{{ approved_requests }}</b>
+  </div>
+  <div class="glass-card employee-detail-kpi-v2">
+    <span class="material-symbols-outlined">folder_managed</span>
+    <small>Documents touched</small>
+    <b>{{ documents_touched }}</b>
+  </div>
+</section>
+
+<section class="employee-detail-layout-v2">
+  <div class="employee-detail-main-v2">
+    <article class="glass-card panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Document Footprint</p>
+          <h2><span class="material-symbols-outlined">description</span>Recent document interactions</h2>
+        </div>
+      </div>
+
+      <div class="employee-detail-doc-list">
+        {% for doc in recent_documents %}
+          <div class="employee-detail-doc-item">
+            <div class="employee-detail-doc-icon">
+              <span class="material-symbols-outlined">draft</span>
+            </div>
+            <div>
+              <b>{{ doc.title }}</b>
+              <small>{{ doc.department.name|default:doc.department }} · {{ doc.get_confidentiality_level_display }}</small>
+            </div>
+            <span class="employee-detail-doc-count">{{ doc.access_count }}x</span>
+          </div>
+        {% empty %}
+          <div class="empty-state compact">
+            <span class="material-symbols-outlined">folder_off</span>
+            <p>No document activity has been recorded yet.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="glass-card panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Audit Trail</p>
+          <h2><span class="material-symbols-outlined">monitoring</span>Recent employee activity</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap employee-detail-log-table">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Action</th><th>Document</th><th>Result</th><th>IP address</th></tr></thead>
+          <tbody>
+            {% for log in access_logs %}
+              <tr>
+                <td>{{ log.created_at|date:"M d, Y H:i" }}</td>
+                <td><b>{{ log.action|title }}</b></td>
+                <td>{{ log.document|default:"-" }}</td>
+                <td><span class="badge {{ log.result }}">{{ log.get_result_display }}</span></td>
+                <td>{{ log.ip_address|default:"-" }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5">No access logs for this employee.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+
+  <aside class="employee-detail-side-v2">
+    <article class="glass-card panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Request Queue</p>
+          <h2><span class="material-symbols-outlined">lock_open_right</span>Recent access requests</h2>
+        </div>
+      </div>
+
+      <div class="employee-detail-request-list">
+        {% for item in access_requests %}
+          <div class="employee-detail-request-item">
+            <div class="employee-detail-request-head">
+              <b>{{ item.document }}</b>
+              <span class="badge {{ item.status }}">{{ item.get_status_display }}</span>
+            </div>
+            <small>{{ item.document.department }} · {{ item.created_at|date:"M d, Y H:i" }}</small>
+            {% if item.reason %}
+              <p>{{ item.reason|truncatechars:120 }}</p>
+            {% endif %}
+            {% if item.admin_comment %}
+              <em>{{ item.admin_comment|truncatechars:100 }}</em>
+            {% endif %}
+          </div>
+        {% empty %}
+          <div class="empty-state compact">
+            <span class="material-symbols-outlined">mark_email_unread</span>
+            <p>No exceptional access request has been submitted.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="glass-card panel employee-detail-summary-v2">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Security Notes</p>
+          <h2><span class="material-symbols-outlined">admin_panel_settings</span>Administrative summary</h2>
+        </div>
+      </div>
+
+      <div class="employee-detail-summary-grid">
+        <div>
+          <span>Biometric state</span>
+          <b>{% if employee.face_data %}Embedding registered{% else %}Enrollment incomplete{% endif %}</b>
+        </div>
+        <div>
+          <span>Account status</span>
+          <b>{{ employee.get_status_display }}</b>
+        </div>
+        <div>
+          <span>Department scope</span>
+          <b>{{ employee.department }}</b>
+        </div>
+        <div>
+          <span>Recommended action</span>
+          <b>{% if employee.status == "blocked" %}Review before restoring access{% else %}Monitor current usage{% endif %}</b>
+        </div>
+      </div>
+    </article>
+  </aside>
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+

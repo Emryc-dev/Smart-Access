@@ -2,6 +2,16 @@
 {% load static %}
 {% block title %}Employee Face Login{% endblock %}
 {% block body %}
+<style>
+  @media (max-width: 620px) {
+    .scan-header-status,
+    .camera-status,
+    .camera-metrics,
+    .security-note {
+      display: none !important;
+    }
+  }
+</style>
 <main class="face-login mesh-bg">
   <header class="scan-header">
     <strong><span class="material-symbols-outlined">verified_user</span>Smart Access</strong>
@@ -28,3 +38,5 @@
 </main>
 {% endblock %}
 {% block extra_js %}<script src="{% static 'js/face-capture.js' %}"></script>{% endblock %}
+
+

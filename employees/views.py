@@ -1,11 +1,16 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 
+from access_logs.models import AccessLog
+from access_requests.models import AccessRequest
 from departments.models import Department
+from documents.models import CompanyDocument
 from face_auth.services import extract_face_embedding, find_matching_employee, image_from_data_url
 from .forms import EmployeeForm
 from .models import Employee
+from .services import generate_employee_matricule
 
 
 @login_required
@@ -32,6 +37,8 @@ def employee_list(request):
 def _save_employee_form(request, form, template, employee=None):
     if form.is_valid():
         instance = form.save(commit=False)
+        if not instance.matricule:
+            instance.matricule = generate_employee_matricule(instance)
         capture = form.cleaned_data.get("face_capture")
         photo = form.cleaned_data.get("photo")
         try:
@@ -56,7 +63,7 @@ def _save_employee_form(request, form, template, employee=None):
             messages.error(request, "Face registration failed. Please use a clear, well-lit face photo or capture again.")
             return render(request, template, {"form": form, "employee": employee})
         instance.save()
-        messages.success(request, "Employee profile and facial data saved.")
+        messages.success(request, f"Employee profile saved. Generated matricule: {instance.matricule}.")
         return redirect("employees:list")
     if request.method == "POST":
         first_error = None
@@ -82,6 +89,36 @@ def employee_update(request, pk):
     employee = get_object_or_404(Employee, pk=pk)
     form = EmployeeForm(request.POST or None, request.FILES or None, instance=employee)
     return _save_employee_form(request, form, "admin_panel/employee_form.html", employee)
+
+
+@login_required
+def employee_detail(request, pk):
+    employee = get_object_or_404(Employee.objects.select_related("department"), pk=pk)
+    access_logs_qs = AccessLog.objects.filter(employee=employee).select_related("document")
+    access_requests_qs = AccessRequest.objects.filter(employee=employee).select_related("document", "document__department", "reviewed_by")
+    access_logs = access_logs_qs[:8]
+    access_requests = access_requests_qs[:6]
+    recent_documents = list(CompanyDocument.objects.filter(access_logs__employee=employee).select_related("department").annotate(
+        access_count=Count("access_logs")
+    ).distinct()[:6])
+    successful_logins = access_logs_qs.filter(action="face_login", result=AccessLog.SUCCESS)
+    denied_actions = access_logs_qs.filter(result=AccessLog.DENIED)
+
+    return render(request, "admin_panel/employee_detail.html", {
+        "employee": employee,
+        "total_logs": access_logs_qs.count(),
+        "successful_logins": successful_logins.count(),
+        "denied_actions": denied_actions.count(),
+        "pending_requests": access_requests_qs.filter(status=AccessRequest.PENDING).count(),
+        "approved_requests": access_requests_qs.filter(status=AccessRequest.APPROVED).count(),
+        "documents_touched": len(recent_documents),
+        "latest_successful_login": successful_logins.first(),
+        "latest_activity": access_logs_qs.first(),
+        "latest_request": access_requests_qs.first(),
+        "access_logs": access_logs,
+        "access_requests": access_requests,
+        "recent_documents": recent_documents,
+    })
 
 
 @login_required

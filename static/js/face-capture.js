@@ -35,23 +35,40 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const response = await fetch(button.dataset.scanUrl, {
         method: "POST",
-        headers: { "X-CSRFToken": csrfToken() },
+        headers: {
+          "X-CSRFToken": csrfToken(),
+          "X-Requested-With": "XMLHttpRequest"
+        },
+        credentials: "same-origin",
         body: data
       });
-      const result = await response.json();
-      if (result.ok) {
+
+      const contentType = response.headers.get("content-type") || "";
+      const payload = contentType.includes("application/json")
+        ? await response.json()
+        : { ok: false, message: await response.text() };
+
+      if (response.ok && payload.ok) {
         message.textContent = "Identity confirmed. Opening secure portal...";
         message.classList.add("success");
-        window.location.href = result.redirect;
-      } else {
-        message.textContent = result.message || "Face recognition failed.";
-        message.classList.add("error");
-        button.disabled = false;
+        window.location.href = payload.redirect;
+        return;
       }
+
+      const fallbackMessage = response.status === 403
+        ? "Recognition request was blocked by server security. Refresh the page and try again."
+        : response.status >= 500
+          ? "Recognition service failed on the server. Check the Django console."
+          : "Face recognition failed.";
+
+      message.textContent = payload.message || fallbackMessage;
+      message.classList.add("error");
+      button.disabled = false;
     } catch (error) {
-      message.textContent = "Unable to contact recognition service.";
+      message.textContent = "Unable to contact recognition service. Check the browser network tab and Django console.";
       message.classList.add("error");
       button.disabled = false;
     }
   });
 });
+

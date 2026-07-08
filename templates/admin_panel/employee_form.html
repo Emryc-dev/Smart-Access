@@ -25,6 +25,11 @@
     </div>
   {% endif %}
   <div class="form-grid two">
+    {% if employee %}
+      <label>Matricule <input value="{{ employee.matricule }}" readonly></label>
+    {% else %}
+      <label>Matricule <input value="Generated automatically after save" readonly></label>
+    {% endif %}
     {% for field in form.visible_fields %}
       <label>{{ field.label }} {{ field }} {{ field.errors }}</label>
     {% endfor %}

@@ -1,0 +1,1 @@
+.employee-detail-kicker,.employee-detail-badges,.employee-detail-portrait-overlay,.employee-detail-request-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.employee-detail-heading h2{margin:0 0 8px;color:var(--text-strong);font-size:36px;line-height:1.05}.employee-detail-heading p{margin:0;color:var(--muted);font-size:16px}
